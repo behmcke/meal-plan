@@ -1,0 +1,83 @@
+{
+  "_note": "Preferred Kroger products. Maps generic ingredient/item names to preferred search terms. Add 'upc' to bypass search and enable exact matching — especially useful for produce items currently blocked by PLU detection.",
+
+  "brand_preference": {
+    "_note": "When no specific brand is listed for an item, prefer in this order: Simple Truth → Private Selection → Kroger brand. Only go outside these brands when a specific third-party brand is explicitly listed (e.g. Graza, Rao's, De Cecco).",
+    "order": ["Simple Truth", "Private Selection", "Kroger"]
+  },
+
+  "pantry": {
+    "olive oil":             { "search": "Graza Sizzle extra virgin olive oil" },
+    "peanut oil":            { "search": "Spectrum Culinary organic peanut oil" },
+    "coconut milk":          { "search": "Simple Truth organic coconut milk" },
+    "rice vinegar":          { "search": "Marukan seasoned gourmet rice vinegar" },
+    "tahini":                { "search": "Simple Truth organic tahini" },
+    "sriracha":              { "search": "Kroger sriracha sauce" },
+    "sweet thai chili sauce":{ "search": "Simple Truth organic sweet thai chili sauce" },
+    "marinara sauce":        { "search": "Rao's Homemade marinara sauce" },
+    "enchilada sauce":       { "search": "Siete red enchilada sauce" },
+    "diced tomatoes":        { "search": "Muir Glen organic diced tomatoes" },
+    "black beans":           { "search": "Simple Truth organic black beans multipack" },
+    "vegetable broth":       { "search": "Kroger fat free vegetable broth" },
+    "udon":                  { "search": "Wei-Chuan organic Japanese udon" },
+    "linguine":              { "search": "De Cecco No. 7 linguine" },
+    "soft taco shells":      { "search": "La Banderita large soft taco flour shells" },
+    "burrito tortillas":     { "search": "La Banderita burrito grande extra large flour tortillas" },
+    "tortilla chips":        { "search": "Mission thin and crispy yellow tortilla chips" },
+    "raw cashews":           { "search": "Simple Truth raw cashews" },
+    "popcorn":               { "search": "Orville Redenbacher's original gourmet white popcorn" },
+    "cane sugar":            { "search": "Private Selection cane sugar" },
+    "salsa con queso":       { "search": "Tostitos medium salsa con queso" },
+    "cookie dough":          { "search": "Nestle Toll House chocolate chip cookie dough" },
+    "salsa":                 { "search": "Deli Kitchen Guajillo Pepper Medium salsa"}
+  },
+
+  "dairy": {
+    "milk":              { "search": "Kroger vitamin D whole milk" },
+    "yogurt":            { "search": "Stonyfield organic plain yogurt" },
+    "tofu":              { "upc": "0001111091342" },
+    "goat cheese":       { "search": "Vermont Creamery classic crumbled goat cheese" },
+    "Monterey Jack":     { "search": "Kroger Monterey Jack cheese" },
+    "Parmesan":          { "search": "Kroger Parmesan cheese" },
+    "pepper jack":       { "search": "Kroger pepper jack sliced cheese" },
+    "mild cheddar":      { "search": "Kroger mild cheddar cheese" },
+    "halloumi":          { "search": "Dodoni Cypriot Halloumi cheese" },
+    "Babybel":           { "search": "Babybel Original snack cheese" }
+  },
+
+  "bakery": {
+    "bread":             { "search": "Backerhaus Veit signature bread" }
+  },
+
+  "produce": {
+    "_note": "Items with a UPC are added directly to cart (bypasses PLU detection). Items with only a search term still route to 'buy in store' — add a UPC to enable delivery.",
+    "broccoli":          { "upc": "0000000003082" },
+    "Honeycrisp apple":  { "upc": "0000000003283" },
+    "limes":             { "upc": "0000000004048" },
+    "celery":            { "upc": "0000000004070" },
+    "green cabbage":     { "upc": "0000000004069" },
+    "cauliflower":       { "upc": "0000000004079" },
+    "eggplant":          { "upc": "0000000004081" },
+    "red onions":        { "upc": "0000000004082" },
+    "yellow onions":     { "upc": "0000000004093" },
+    "potato":            { "upc": "0000000004072" },
+    "avocado":           { "upc": "0000000004046" },
+    "lemon":             { "upc": "0000000004053" },
+    "garlic":            { "upc": "0000000004608" },
+    "shallots":          { "upc": "0000000004662" },
+    "bell pepper":       { "upc": "0000000004688" },
+    "serrano peppers":   { "upc": "0000000004709" },
+    "fresh cilantro":    { "upc": "0000000004889" },
+    "ginger":            { "upc": "0000000094612" },
+    "cucumber":          { "upc": "0000000094062" },
+    "carrots":           { "upc": "0001111091657" },
+    "carrot chips":      { "upc": "0001111091652" },
+    "fresh dill":        { "upc": "0001111001816" },
+    "basil":             { "upc": "0081757802123" },
+    "kale":              { "search": "organic kale" }
+  },
+
+  "greens": {
+    "baby spinach":      { "search": "Simple Truth Organic Baby Spinach" }
+  }
+}

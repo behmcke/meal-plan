@@ -1,0 +1,154 @@
+"""
+Shared Paprika API helpers used by sync scripts.
+"""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import io
+import json
+import os
+import uuid
+from datetime import datetime
+from pathlib import Path
+
+import requests
+from dotenv import load_dotenv
+
+BASE_URL = "https://www.paprikaapp.com/api/v1/sync/"
+ENV_PATH = Path(__file__).parent / ".env"
+
+load_dotenv(ENV_PATH)
+
+# Category UIDs for this household's Paprika account — look up via api_get('/categories/', ...)
+CATEGORY_DINNERS = "45F7F971-0D9D-46D3-B73A-42D7A7250D4F"
+CATEGORY_VEGETARIAN = "9E126924-3118-4A57-BE67-6EE652CE5ABD"
+DINNER_MAIN_CATEGORIES = [CATEGORY_DINNERS, CATEGORY_VEGETARIAN]
+
+
+def load_credentials() -> tuple[str, str]:
+    """Return (email, password) from environment (loaded from .env)."""
+    email = os.environ.get("PAPRIKA_EMAIL")
+    password = os.environ.get("PAPRIKA_PASSWORD")
+    if not email or not password:
+        raise RuntimeError(
+            "Could not find Paprika credentials. "
+            "Add PAPRIKA_EMAIL and PAPRIKA_PASSWORD to the project .env file."
+        )
+    return email, password
+
+
+def api_get(path: str, email: str, password: str) -> dict:
+    """GET a Paprika API endpoint and return the 'result' value."""
+    resp = requests.get(f"{BASE_URL}{path.lstrip('/')}", auth=(email, password), timeout=15)
+    resp.raise_for_status()
+    return resp.json().get("result", {})
+
+
+def api_post_recipe(recipe: dict, email: str, password: str) -> None:
+    """
+    POST a recipe (new or updated) to Paprika.
+
+    The sync API requires multipart/form-data with a single `data` field
+    containing gzipped JSON of the recipe. A plain JSON POST returns 200 but
+    silently does nothing — the gzip wrapper is required.
+    """
+    uid = recipe["uid"]
+    # Recompute hash from the current payload so the server's stored hash
+    # matches what we sent. The exact canonical form Paprika uses is unknown,
+    # but the server accepts any valid SHA-256 hex string.
+    body_for_hash = json.dumps(recipe, sort_keys=True).encode()
+    recipe["hash"] = hashlib.sha256(body_for_hash).hexdigest().upper()
+
+    payload = json.dumps(recipe).encode()
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb") as gz:
+        gz.write(payload)
+
+    resp = requests.post(
+        f"{BASE_URL}recipe/{uid}/",
+        files={"data": ("data", buf.getvalue(), "application/octet-stream")},
+        auth=(email, password),
+        timeout=30,
+    )
+    resp.raise_for_status()
+    result = resp.json()
+    if not result.get("result"):
+        raise RuntimeError(f"Paprika rejected recipe push: {result}")
+
+
+def create_recipe(
+    *,
+    name: str,
+    ingredients: str,
+    directions: str,
+    source: str = "",
+    source_url: str = "",
+    servings: str = "",
+    prep_time: str = "",
+    cook_time: str = "",
+    total_time: str = "",
+    difficulty: str = "",
+    description: str = "",
+    notes: str = "",
+    nutritional_info: str = "",
+    categories: list[str] | None = None,
+    email: str | None = None,
+    password: str | None = None,
+) -> str:
+    """
+    Create a new recipe in Paprika. Returns the new recipe's UID.
+
+    Credentials default to the project .env if not provided.
+    """
+    if email is None or password is None:
+        email, password = load_credentials()
+
+    uid = str(uuid.uuid4()).upper()
+    recipe = {
+        "uid": uid,
+        "name": name,
+        "ingredients": ingredients,
+        "directions": directions,
+        "description": description,
+        "notes": notes,
+        "nutritional_info": nutritional_info,
+        "servings": servings,
+        "difficulty": difficulty,
+        "prep_time": prep_time,
+        "cook_time": cook_time,
+        "total_time": total_time,
+        "source": source,
+        "source_url": source_url,
+        "image_url": None,
+        "photo": None,
+        "photo_hash": None,
+        "photo_large": None,
+        "scale": None,
+        "categories": list(categories) if categories else [],
+        "rating": 0,
+        "in_trash": False,
+        "is_pinned": False,
+        "on_favorites": False,
+        "on_grocery_list": False,
+        "created": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    api_post_recipe(recipe, email, password)
+    return uid
+
+
+def trash_recipe(uid: str, email: str | None = None, password: str | None = None) -> None:
+    """
+    Soft-delete a recipe by re-pushing it with in_trash=True.
+
+    The API has no working DELETE — HTTP DELETE returns 405. Recipes in the
+    trash can be emptied manually from the Paprika app.
+    """
+    if email is None or password is None:
+        email, password = load_credentials()
+    recipe = api_get(f"/recipe/{uid}/", email, password)
+    if not recipe:
+        raise RuntimeError(f"Recipe {uid} not found")
+    recipe["in_trash"] = True
+    api_post_recipe(recipe, email, password)
