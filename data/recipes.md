@@ -2,10 +2,10 @@
 
 Synced from Paprika via the v1 API. Tried/untried status is determined by rating in Paprika — fetch via the API to get current ratings.
 
-**Untried count: 6** (Chickpea Spinach Curry, Turkish Red Lentil Soup with Mint, Vegan Pho, Gigantes Plaki, Mujadara, Sun-Dried Tomato Rigatoni)  
-_Last synced: 2026-06-07_
+**Untried count: 8** (Chickpea Spinach Curry, Turkish Red Lentil Soup with Mint, Vegan Pho, Gigantes Plaki, Mujadara, Sun-Dried Tomato Rigatoni, Paneer Tikka, Veggie & Halloumi Kabobs)  
+_Last synced: 2026-06-29_
 
-**Last suggested format: grain** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
+**Last suggested format: grilled** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
 
 ---
 
@@ -14,7 +14,6 @@ _Last synced: 2026-06-07_
 | Recipe | Rating | Format | Cuisine | Cook Time | Notes |
 |--------|--------|--------|---------|-----------|-------|
 | Bolognese | ⭐⭐⭐⭐ | pasta | Italian | ~30 min | Vegetarian version |
-| **Sun-Dried Tomato Rigatoni** | **untried** | pasta | Italian | ~35 min | One-pot; coconut milk + sun-dried tomato base; nutritional yeast optional |
 | Cabbage Fried Rice | ⭐⭐⭐⭐⭐ | fried rice | East Asian | |
 | Cheddar Broccoli Cauliflower Soup | ⭐⭐⭐⭐ | soup | American | ~35 min |
 | **Chickpea Spinach Curry (Chana Palak Masala)** | **untried** | curry | Indian | ~25 min |
@@ -35,6 +34,8 @@ _Last synced: 2026-06-07_
 | **Turkish Red Lentil Soup with Mint** | **untried** | soup | Turkish/Middle Eastern | ~1 hr | Immersion blender; swap chicken→veg stock already done |
 | Tomato Gnocchi Soup | ⭐⭐⭐⭐ | soup | Italian | ~35 min |
 | **Vegan Pho** | **untried** | soup | Vietnamese | ~1 hr | Broth can be made ahead; broil onion + ginger first |
+| **Paneer Tikka** | **untried** | grilled | Indian | ~35 min | Skewers; marinate paneer 2+ hr ahead, then grill (or bake 450°F + broil); whole-ingredient yogurt-spice marinade |
+| **Veggie & Halloumi Kabobs** | **untried** | grilled | Mediterranean | ~25 min | Skewers; clean oil-oregano-garlic marinade; halloumi protein |
 
 ## Not for Planning
 
@@ -45,6 +46,7 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Meatballs | ⭐⭐⭐⭐⭐ | Not vegetarian |
 | Zuppa Toscana Soup | ⭐⭐⭐⭐⭐ | Not vegetarian |
 | Brussels Sprout Salad with Maple Balsamic Dressing | ⭐⭐⭐⭐ | Side dish |
+| Fattoush Salad | untried | Side dish |
 | Mexican Black Beans | ⭐⭐⭐⭐⭐ | Side dish |
 | Pumpkin Brie | ⭐⭐⭐⭐⭐ | Side dish / appetizer |
 | Spiced Roasted Eggplant | ⭐⭐⭐⭐⭐ | Side dish |
@@ -69,6 +71,7 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Crinkle Cookies | 8DBD1E20-9703-488E-A704-65C6B6EA6439 |
 | Eggplant Parmesan | 8BCFFBCA-B00D-4839-9503-36E0F3A6B6AA |
 | Enchiladas | BCB8B9FC-6A1A-44B9-B36D-175B96B6CAF1 |
+| Fattoush Salad | 894E9BB4-855D-40B0-9B93-64143836F0ED |
 | Goat Cheese Burrito | 7497AC00-C6AC-40A8-B4B7-5EFEAEBBD8E9 |
 | Halloumi Wraps | 8B5303EE-14FA-4FE3-B17D-25B1A28096FB |
 | Meatballs | FDF3E84D-6A58-45CB-AA0A-82D0DCE6BF76 |
@@ -93,3 +96,5 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Gigantes Plaki | 0AEB9C02-17DA-472E-876E-CC6AD507CCD0 |
 | Mujadara | A16DD5EB-D1C7-4529-9B7D-BAB20A170058 |
 | Sun-Dried Tomato Rigatoni | 2178FCC8-DC1B-4439-A3B4-53DA98767754 |
+| Paneer Tikka | 6032ADB6-5871-4143-ADB5-ADE0E7A7F869 |
+| Veggie & Halloumi Kabobs | B3D14740-CCA1-4B43-95E4-D8867112134A |
