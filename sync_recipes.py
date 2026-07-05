@@ -101,18 +101,25 @@ def main():
 
     new_content = "".join(new_lines)
 
-    # Recount untried in the planning pool only
+    # Recount untried in the planning pool only, and rebuild the header's name list
     pool_match = re.search(
         r"## Dinner / Mains \(planning pool\)(.*?)## Not for Planning",
         new_content,
         re.DOTALL,
     )
-    untried = len(re.findall(r"\*\*untried\*\*", pool_match.group(1))) if pool_match else 0
+    untried_names = (
+        re.findall(r"^\| \*\*(.+?)\*\* \| \*\*untried\*\* \|", pool_match.group(1), re.MULTILINE)
+        if pool_match
+        else []
+    )
+    untried = len(untried_names)
 
     new_content = re.sub(
-        r"\*\*Untried count: \d+ / 3 cap\*\*",
-        f"**Untried count: {untried} / 3 cap**",
+        r"^\*\*Untried count: \d+\*\*.*$",
+        lambda _: f"**Untried count: {untried}** ({', '.join(untried_names)})  ",
         new_content,
+        count=1,
+        flags=re.MULTILINE,
     )
     new_content = re.sub(
         r"_Last synced: \d{4}-\d{2}-\d{2}_",
@@ -130,7 +137,7 @@ def main():
     else:
         print("\nNo changes — recipes.md is already up to date.")
 
-    print(f"Untried count: {untried}/3")
+    print(f"Untried count: {untried}")
 
     if fetch_errors:
         print(f"\n{len(fetch_errors)} recipe(s) failed to fetch and were not updated:")

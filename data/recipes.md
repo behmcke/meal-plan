@@ -2,7 +2,7 @@
 
 Synced from Paprika via the v1 API. Tried/untried status is determined by rating in Paprika — fetch via the API to get current ratings.
 
-**Untried count: 8** (Chickpea Spinach Curry, Turkish Red Lentil Soup with Mint, Vegan Pho, Gigantes Plaki, Mujadara, Sun-Dried Tomato Rigatoni, Paneer Tikka, Veggie & Halloumi Kabobs)  
+**Untried count: 9** (Chickpea Spinach Curry (Chana Palak Masala), Gigantes Plaki, Mujadara, Turkish Red Lentil Soup with Mint, Vegan Pho, Paneer Tikka, Veggie & Halloumi Kabobs, Spring Veggie Stir-Fry, Mushroom Risotto)  
 _Last synced: 2026-06-29_
 
 **Last suggested format: risotto** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_

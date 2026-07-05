@@ -107,6 +107,25 @@ def _parse_uid_table(content: str) -> dict[str, str]:
     }
 
 
+def _refresh_untried_header(content: str) -> str:
+    """Rebuild the '**Untried count: N** (names)' header from the planning-pool table.
+
+    The header is a derived summary — any change to which rows are untried must
+    rebuild it, or the document contradicts its own table and readers answering
+    from the header enumeration silently drop recipes.
+    """
+    pool = re.search(
+        r"## Dinner / Mains \(planning pool\)(.*?)## Not for Planning", content, re.DOTALL
+    )
+    if not pool:
+        return content
+    names = re.findall(r"^\| \*\*(.+?)\*\* \| \*\*untried\*\* \|", pool.group(1), re.MULTILINE)
+    header = f"**Untried count: {len(names)}** ({', '.join(names)})  "
+    return re.sub(
+        r"^\*\*Untried count: \d+\*\*.*$", lambda _: header, content, count=1, flags=re.MULTILINE
+    )
+
+
 # ---------------------------------------------------------------------------
 # Tools
 # ---------------------------------------------------------------------------
@@ -216,6 +235,7 @@ def create_recipe(
             f"**Last suggested format: {format}**",
             new_content,
         )
+        new_content = _refresh_untried_header(new_content)
         try:
             _github_put_file(RECIPES_PATH, new_content, sha, f"Add recipe: {name} [{uid}]")
             break
@@ -306,6 +326,7 @@ def sync_recipes() -> str:
             new_lines.append(line)
 
     new_content = "".join(new_lines)
+    new_content = _refresh_untried_header(new_content)
     new_content = re.sub(
         r"_Last synced: \d{4}-\d{2}-\d{2}_",
         f"_Last synced: {date.today()} (ephemeral — run sync_recipes.py on Mac to persist)_",
