@@ -207,14 +207,8 @@ def create_recipe(
     try:
         for attempt in range(2):
             content, sha = _github_get_file(RECIPES_PATH)
-            # Insert manifest row at the end of the Dinner/Mains table.
-            insert_marker = "\n## Not for Planning"
-            if insert_marker not in content:
-                raise RuntimeError("Could not find '## Not for Planning' section in recipes.md")
-            idx = content.index(insert_marker)
-            new_content = content[:idx].rstrip("\n") + "\n" + manifest_row + "\n" + content[idx:]
-            # Append UID row to the UID table at the bottom.
-            new_content = new_content.rstrip("\n") + "\n" + f"| {name} | {uid} |\n"
+            new_content = manifest.append_pool_row(content, manifest_row)
+            new_content = manifest.append_uid_row(new_content, name, uid)
             # Update the format tracker the suggest-recipe flow uses to avoid repeats.
             new_content = re.sub(
                 r"\*\*Last suggested format: [^*]+\*\*",
