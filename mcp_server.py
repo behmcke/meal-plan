@@ -68,6 +68,16 @@ def _gh_headers() -> dict:
     }
 
 
+def _gh_raise_for_status(resp: requests.Response) -> None:
+    if resp.status_code == 401:
+        raise RuntimeError(
+            "GitHub API returned 401 — the GITHUB_PAT is expired or invalid. "
+            "Fine-grained PATs expire (max 1 year): regenerate one at "
+            "https://github.com/settings/tokens and update GITHUB_PAT on Railway."
+        )
+    resp.raise_for_status()
+
+
 def _github_get_file(path: str) -> tuple[str, str]:
     """Return (decoded_content, sha) for a file in the repo."""
     resp = requests.get(
@@ -75,7 +85,7 @@ def _github_get_file(path: str) -> tuple[str, str]:
         headers=_gh_headers(),
         timeout=60,
     )
-    resp.raise_for_status()
+    _gh_raise_for_status(resp)
     data = resp.json()
     content = base64.b64decode(data["content"]).decode()
     return content, data["sha"]
@@ -98,7 +108,7 @@ def _github_put_file(path: str, content: str, sha: str, message: str) -> None:
         },
         timeout=60,
     )
-    resp.raise_for_status()
+    _gh_raise_for_status(resp)
 
 
 # ---------------------------------------------------------------------------
