@@ -15,7 +15,7 @@ from pathlib import Path
 
 from paprika import api_get, load_credentials
 
-RECIPES_FILE = "data/recipes.md"
+RECIPES_FILE = Path(__file__).parent / "data" / "recipes.md"
 
 
 def stars(n):
