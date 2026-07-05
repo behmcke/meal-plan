@@ -66,7 +66,11 @@ def load_pantry() -> list[str]:
     """Return lowercase pantry item names from pantry.json."""
     if not PANTRY_PATH.exists():
         return []
-    return json.loads(PANTRY_PATH.read_text()).get("items", [])
+    try:
+        return json.loads(PANTRY_PATH.read_text()).get("items", [])
+    except (json.JSONDecodeError, AttributeError):
+        print(f"WARNING: {PANTRY_PATH} is corrupt — skipping pantry filter (run sync_pantry.py)")
+        return []
 
 
 def load_preferred_items() -> dict:
