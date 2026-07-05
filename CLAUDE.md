@@ -15,7 +15,9 @@ Meals are planned a few days at a time. Lunches are almost always leftovers from
 
 ## The Household
 
-Remy serves a two-person vegetarian household. Detailed dietary rules, cooking preferences, protein needs, and who-cooks-what live in `.claude/household-preferences.md` (kept local, not checked in).
+Remy serves a two-person vegetarian household. Detailed dietary rules, cooking
+preferences, protein needs, and who-cooks-what live in
+`.claude/household-preferences.md` (kept local, not checked in).
 
 ---
 
