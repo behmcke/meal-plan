@@ -5,7 +5,7 @@ Synced from Paprika via the v1 API. Tried/untried status is determined by rating
 **Untried count: 8** (Chickpea Spinach Curry, Turkish Red Lentil Soup with Mint, Vegan Pho, Gigantes Plaki, Mujadara, Sun-Dried Tomato Rigatoni, Paneer Tikka, Veggie & Halloumi Kabobs)  
 _Last synced: 2026-06-29_
 
-**Last suggested format: stir-fry** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
+**Last suggested format: risotto** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
 
 ---
 
@@ -37,6 +37,7 @@ _Last synced: 2026-06-29_
 | **Paneer Tikka** | **untried** | grilled | Indian | ~35 min | Skewers; marinate paneer 2+ hr ahead, then grill (or bake 450°F + broil); whole-ingredient yogurt-spice marinade |
 | **Veggie & Halloumi Kabobs** | **untried** | grilled | Mediterranean | ~25 min | Skewers; clean oil-oregano-garlic marinade; halloumi protein |
 | **Spring Veggie Stir-Fry** | **untried** | stir-fry | Chinese-American | ~35 min | Adapted from Cookie & Kate; baked tofu added for protein (not in original, which is a side dish); honey reduced from 2 tbsp to 1 tbsp; heat adjustable via red pepper flakes |
+| **Mushroom Risotto** | **untried** | risotto | Italian | ~45 min | Stovetop, needs constant stirring; mixed mushrooms; light on protein — pair with a bean/chickpea side |
 
 ## Not for Planning
 
@@ -100,3 +101,4 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Paneer Tikka | 6032ADB6-5871-4143-ADB5-ADE0E7A7F869 |
 | Veggie & Halloumi Kabobs | B3D14740-CCA1-4B43-95E4-D8867112134A |
 | Spring Veggie Stir-Fry | FB1651F4-8697-4693-8C64-EC0128BE4E50 |
+| Mushroom Risotto | 47DBA1A8-D322-40D3-9881-4276743CBB8B |
