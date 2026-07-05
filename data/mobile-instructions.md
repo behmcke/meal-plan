@@ -64,7 +64,7 @@ on untried recipes.
      double-numbering crashes the app.
    - `manifest_row` is one complete Dinner/Mains table row:
      `| **Name** | **untried** | format | Cuisine | ~X min | Notes |`
-   - `format` is the single-word format from that row (soup, baked, curry, …); the
+   - `format_word` is the single-word format from that row (soup, baked, curry, …); the
      tool uses it to update the "Last suggested format" tracker.
    The tool creates the recipe in Paprika (categorized as a dinner main) and commits
    the manifest and UID rows to `recipes.md` on GitHub.

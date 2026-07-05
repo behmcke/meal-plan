@@ -176,7 +176,7 @@ def create_recipe(
     cook_time: str,
     total_time: str,
     manifest_row: str,
-    format: str,
+    format_word: str,
 ) -> str:
     """Add a recipe to Paprika and append its manifest row to recipes.md on GitHub.
 
@@ -185,7 +185,7 @@ def create_recipe(
 
     manifest_row must be a complete Dinner/Mains table row (built by the model during
     the suggest-recipe flow, including Format/Cuisine/Cook Time/Notes columns).
-    format is the single-word format from that row (soup, baked, curry, ...) — it
+    format_word is the single-word format from that row (soup, baked, curry, ...) — it
     updates the "Last suggested format" tracker at the top of recipes.md.
 
     Returns the new recipe UID.
@@ -212,7 +212,7 @@ def create_recipe(
             # Update the format tracker the suggest-recipe flow uses to avoid repeats.
             new_content = re.sub(
                 r"\*\*Last suggested format: [^*]+\*\*",
-                f"**Last suggested format: {format}**",
+                f"**Last suggested format: {format_word}**",
                 new_content,
             )
             new_content = manifest.refresh_untried_header(new_content)
