@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Sync data/recipes.md with current Paprika data.
-Updates ratings and removes trashed recipes.
+Updates ratings, removes trashed recipes, and prunes permanently deleted ones.
 
 Usage: python3 sync_recipes.py
 
@@ -10,6 +10,8 @@ Override with environment variables if needed.
 """
 
 from pathlib import Path
+
+import requests
 
 import manifest
 from paprika import api_get, load_credentials
@@ -30,14 +32,27 @@ def main():
     print(f"Fetching {len(uid_map)} recipes from Paprika...")
 
     paprika_data = {}
+    gone = []  # UIDs that no longer resolve — the recipe was permanently deleted
     fetch_errors = []
     for name, uid in uid_map.items():
         try:
             r = api_get(f"/recipe/{uid}/", email, password)
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 404:
+                print(f"  {name}: GONE from Paprika (404)")
+                gone.append(name)
+            else:
+                print(f"  {name}: FETCH FAILED ({e}) — leaving existing row as-is")
+                fetch_errors.append(name)
+            continue
         except Exception as e:
-            # Skip this recipe — its existing row in recipes.md stays untouched.
             print(f"  {name}: FETCH FAILED ({e}) — leaving existing row as-is")
             fetch_errors.append(name)
+            continue
+        if not r:
+            # Paprika returns 200 with an empty result for some deleted recipes.
+            print(f"  {name}: GONE from Paprika (empty result)")
+            gone.append(name)
             continue
         paprika_data[name] = {
             "rating": r.get("rating", 0),
@@ -46,7 +61,7 @@ def main():
         status = "TRASHED" if r.get("in_trash") else f"rating={r.get('rating', 0)}"
         print(f"  {name}: {status}")
 
-    new_content, changes = manifest.apply_sync(content, paprika_data)
+    new_content, changes = manifest.apply_sync(content, paprika_data, gone)
     new_content = manifest.refresh_untried_header(new_content)
     new_content = manifest.update_last_synced(new_content)
 

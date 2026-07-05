@@ -257,17 +257,26 @@ def sync_recipes() -> str:
     email, password = paprika.load_credentials()
 
     paprika_data: dict[str, dict] = {}
+    deleted: list[str] = []
     for name, uid in uid_map.items():
         try:
             r = paprika.api_get(f"/recipe/{uid}/", email, password)
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 404:
+                deleted.append(name)  # trash emptied in Paprika — prune the rows
+            continue
         except Exception:
             continue  # leave row unchanged if fetch fails
+        if not r:
+            # Paprika returns 200 with an empty result for some deleted recipes.
+            deleted.append(name)
+            continue
         paprika_data[name] = {
             "rating": r.get("rating", 0),
             "in_trash": r.get("in_trash", False),
         }
 
-    new_content, _ = manifest.apply_sync(content, paprika_data)
+    new_content, _ = manifest.apply_sync(content, paprika_data, deleted)
     new_content = manifest.refresh_untried_header(new_content)
     new_content = manifest.update_last_synced(
         new_content, " (ephemeral — run sync_recipes.py on Mac to persist)"
