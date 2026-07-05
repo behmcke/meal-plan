@@ -117,9 +117,13 @@ def load_tokens() -> dict:
 
 
 def save_tokens(tokens: dict) -> None:
-    with open(TOKENS_PATH, "w") as f:
+    # Kroger invalidates the old refresh token on every rotation, so a half-written
+    # file here means re-auth from scratch — write to a temp file and swap atomically.
+    tmp_path = TOKENS_PATH.with_suffix(".tmp")
+    with open(tmp_path, "w") as f:
         json.dump(tokens, f, indent=2)
-    os.chmod(TOKENS_PATH, 0o600)
+    os.chmod(tmp_path, 0o600)
+    os.replace(tmp_path, TOKENS_PATH)
 
 # ---------------------------------------------------------------------------
 # OAuth helpers
@@ -142,6 +146,7 @@ def exchange_code_for_tokens(code: str, client_id: str, client_secret: str) -> d
             "code": code,
             "redirect_uri": REDIRECT_URI,
         },
+        timeout=60,
     )
     resp.raise_for_status()
     return resp.json()
@@ -158,6 +163,7 @@ def refresh_access_token(refresh_token: str, client_id: str, client_secret: str)
             "grant_type": "refresh_token",
             "refresh_token": refresh_token,
         },
+        timeout=60,
     )
     resp.raise_for_status()
     return resp.json()
@@ -238,6 +244,7 @@ def pick_location(access_token: str) -> str:
             "filter.limit": 10,
             "filter.chain": "KROGER",
         },
+        timeout=60,
     )
     resp.raise_for_status()
     locations = resp.json().get("data", [])
@@ -345,6 +352,7 @@ def search_product(item: str, location_id: str, access_token: str, apply_brand_r
             "filter.fulfillment": "dth",  # delivery-eligible products
             "filter.limit": 5 if apply_brand_rank else 1,
         },
+        timeout=60,
     )
     resp.raise_for_status()
     products = resp.json().get("data", [])
@@ -364,6 +372,7 @@ def add_to_cart(upc: str, access_token: str) -> None:
             "Content-Type": "application/json",
         },
         json={"items": [{"upc": upc, "quantity": 1, "modality": "DELIVERY"}]},
+        timeout=60,
     )
     resp.raise_for_status()
 
@@ -409,6 +418,7 @@ def process_items(items: list[str], location_id: str, access_token: str) -> dict
     pantry = load_pantry()
 
     # Filter out pantry-covered ingredients before hitting the Kroger API.
+    skipped = []
     if pantry:
         print("Checking ingredients against pantry...")
         items_to_order, skipped = filter_pantry_items(items, pantry)
@@ -421,7 +431,7 @@ def process_items(items: list[str], location_id: str, access_token: str) -> dict
 
     items = [i.strip() for i in items if i.strip()]
     if not items:
-        return {"added": [], "buy_in_store": [], "not_found": []}
+        return {"added": [], "buy_in_store": [], "not_found": [], "skipped_pantry": skipped}
 
     # Parallel search phase — I/O-bound, so threads give a real speedup.
     print(f"Searching {len(items)} item(s)...")
@@ -464,7 +474,12 @@ def process_items(items: list[str], location_id: str, access_token: str) -> dict
         for item in not_found:
             print(f"  - {item}")
 
-    return {"added": added, "buy_in_store": buy_in_store, "not_found": not_found}
+    return {
+        "added": added,
+        "buy_in_store": buy_in_store,
+        "not_found": not_found,
+        "skipped_pantry": skipped,
+    }
 
 # ---------------------------------------------------------------------------
 # Main

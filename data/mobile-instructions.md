@@ -30,8 +30,9 @@ Project system prompt. Follow both.
 7. **Report the result.** `added` is in the cart; `buy_in_store` is loose produce
    intentionally left for in-store freshness (produce with a preferred UPC is
    delivered and won't appear here); `not_found` must be added manually on
-   kroger.com. The cart shows on kroger.com in a browser — the Kroger phone app may
-   not show it, which is normal for this account.
+   kroger.com; `skipped_pantry` was filtered out as already stocked — mention these
+   so a stale pantry entry gets caught. The cart shows on kroger.com and in the
+   Kroger app.
 
 Don't predict which items will be buy-in-store vs. delivered before calling the tool —
 the result tells you.

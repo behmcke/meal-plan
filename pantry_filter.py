@@ -65,7 +65,7 @@ Use the exact ingredient strings from the input. No other text."""
     try:
         response = client.messages.create(
             model="claude-haiku-4-5",
-            max_tokens=512,
+            max_tokens=2048,
             system=[
                 {
                     "type": "text",
@@ -81,6 +81,9 @@ Use the exact ingredient strings from the input. No other text."""
             ],
         )
 
+        if response.stop_reason == "max_tokens":
+            raise ValueError("response truncated at max_tokens")
+
         text = next(b.text for b in response.content if b.type == "text").strip()
 
         # Strip markdown code fences if the model wraps in them
@@ -91,7 +94,12 @@ Use the exact ingredient strings from the input. No other text."""
             text = text.strip()
 
         result = json.loads(text)
-        return result.get("order", ingredients), result.get("skip", [])
+        # Trust only the skip list: anything the model didn't explicitly mark as
+        # pantry-covered gets ordered, so a forgotten item can't silently vanish.
+        skip = set(result.get("skip", []))
+        to_order = [i for i in ingredients if i not in skip]
+        skipped = [i for i in ingredients if i in skip]
+        return to_order, skipped
 
     except Exception as e:
         print(f"  (pantry filter unavailable: {e} — ordering everything)")

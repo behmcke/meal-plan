@@ -10,7 +10,7 @@ import io
 import json
 import os
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
@@ -132,7 +132,7 @@ def create_recipe(
         "is_pinned": False,
         "on_favorites": False,
         "on_grocery_list": False,
-        "created": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
+        "created": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
     }
     api_post_recipe(recipe, email, password)
     return uid

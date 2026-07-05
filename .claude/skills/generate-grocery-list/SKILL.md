@@ -59,4 +59,4 @@ EOF
 
 **If an item isn't found:** the script will report it at the end. Tell Betsy which items need to be added to the cart manually on kroger.com.
 
-**Note:** the cart reflects on kroger.com in a browser. The Kroger app may not show it — that's normal for this account, not a script issue.
+**Note:** the cart reflects on kroger.com and in the Kroger app.

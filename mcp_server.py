@@ -73,6 +73,7 @@ def _github_get_file(path: str) -> tuple[str, str]:
     resp = requests.get(
         f"https://api.github.com/repos/{GITHUB_REPO}/contents/{path}",
         headers=_gh_headers(),
+        timeout=60,
     )
     resp.raise_for_status()
     data = resp.json()
@@ -95,6 +96,7 @@ def _github_put_file(path: str, content: str, sha: str, message: str) -> None:
                 "email": "remy-bot@users.noreply.github.com",
             },
         },
+        timeout=60,
     )
     resp.raise_for_status()
 
@@ -254,7 +256,9 @@ def add_to_kroger_cart(items: list[str]) -> dict:
     The pantry is synced from Paprika before each run so already-stocked items are
     correctly filtered out even on a fresh Railway deploy.
 
-    Returns {"added": [...], "buy_in_store": [...], "not_found": [...]}.
+    Returns {"added": [...], "buy_in_store": [...], "not_found": [...],
+    "skipped_pantry": [...]} — skipped_pantry is what the pantry filter left out,
+    so the user can catch a stale pantry entry.
     """
     _require_authorized_user()
     # Refresh the pantry from live Paprika first: process_items reads the pantry

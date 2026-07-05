@@ -55,7 +55,7 @@ Three layers, each owning one job:
 
 ## Tech stack
 
-Python 3.10+ · [uv](https://github.com/astral-sh/uv) · `requests` · Anthropic SDK ·
+Python 3.12+ · [uv](https://github.com/astral-sh/uv) · `requests` · Anthropic SDK ·
 FastMCP · Kroger Public API · Paprika v1 API · Railway
 
 ## Setup
