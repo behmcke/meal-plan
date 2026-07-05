@@ -407,6 +407,8 @@ def resolve_item(item: str, preferred: dict, location_id: str, access_token: str
         return {"item": item, "action": "not_found"}
 
     upc = product.get("upc") or product.get("productId")
+    if not upc:
+        return {"item": item, "action": "not_found"}
     desc = product.get("description", "?")
     if is_plu(upc):
         return {"item": item, "action": "buy_in_store"}
