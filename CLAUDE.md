@@ -68,7 +68,7 @@ The project maintains a local **`data/recipes.md`** as a running manifest of wha
 **Keeping it in sync:**
 - Claude updates `data/recipes.md` whenever it adds a recipe via the Paprika API
 - Betsy updates the `tried` status in `data/recipes.md` when a recipe has been cooked and rated in Paprika (a quick note in the conversation is enough — Claude will update the file)
-- To do a full re-sync from Paprika, run `uv run sync_recipes.py` from the project directory — it fetches current ratings and removes trashed recipes from `data/recipes.md`
+- To do a full re-sync from Paprika, run `uv run sync_recipes.py` (any directory works) — it fetches current ratings, removes trashed/deleted recipes, and auto-adds recipes created directly in the Paprika app (with placeholder Format/Cuisine cells for Claude to fill in)
 
 ### Kroger Integration
 Complete. The workflow: Claude generates a consolidated ingredient list → `kroger_cart.py` filters pantry items, looks up preferred products, and adds everything to a Kroger delivery cart.

@@ -3,7 +3,7 @@
 Synced from Paprika via the v1 API. Tried/untried status is determined by rating in Paprika — fetch via the API to get current ratings.
 
 **Untried count: 9** (Chickpea Spinach Curry (Chana Palak Masala), Gigantes Plaki, Mujadara, Turkish Red Lentil Soup with Mint, Vegan Pho, Paneer Tikka, Veggie & Halloumi Kabobs, Spring Veggie Stir-Fry, Mushroom Risotto)  
-_Last synced: 2026-06-29_
+_Last synced: 2026-07-05_
 
 **Last suggested format: risotto** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
 
@@ -48,7 +48,7 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Meatballs | ⭐⭐⭐⭐⭐ | Not vegetarian |
 | Zuppa Toscana Soup | ⭐⭐⭐⭐⭐ | Not vegetarian |
 | Brussels Sprout Salad with Maple Balsamic Dressing | ⭐⭐⭐⭐ | Side dish |
-| Fattoush Salad | untried | Side dish |
+| **Fattoush Salad** | **untried** | Side dish |
 | Mexican Black Beans | ⭐⭐⭐⭐⭐ | Side dish |
 | Pumpkin Brie | ⭐⭐⭐⭐⭐ | Side dish / appetizer |
 | Spiced Roasted Eggplant | ⭐⭐⭐⭐⭐ | Side dish |
@@ -93,7 +93,7 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Tofu Triangles w/Peanut Noodles | 555EF3E7-A409-467D-A7CD-EC59A90348A0 |
 | Tomato Gnocchi Soup | C807ABB4-5317-4B9A-998C-0A69104E52EA |
 | Turkish Red Lentil Soup with Mint | 734797C5-4F38-4CEF-81C6-EBA0643F473D |
-| Vegan Pho | 91DD0036-19A9-4797-B368-42D71535589F |
+| Vegan Pho | 8EC4F57A-24B5-461A-9FC3-6670A3154DA9 |
 | Zuppa Toscana Soup | D4882BA9-942D-4F61-B2F9-316F7CB0189D |
 | Gigantes Plaki | 0AEB9C02-17DA-472E-876E-CC6AD507CCD0 |
 | Mujadara | A16DD5EB-D1C7-4529-9B7D-BAB20A170058 |
