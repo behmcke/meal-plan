@@ -1,11 +1,3 @@
 {
-  "mcpServers": {
-    "apify": {
-      "type": "sse",
-      "url": "https://mcp.apify.com/sse?tools=actors,docs,apify/rag-web-browser,shahidirfan/Allrecipes-Scraper",
-      "headers": {
-        "Authorization": "Bearer ${APIFY_TOKEN}"
-      }
-    }
-  }
+  "mcpServers": {}
 }
