@@ -9,3 +9,11 @@ dependencies = [
     "python-dotenv>=1.0.0",
     "requests>=2.32.4",
 ]
+
+# fastmcp lives in a dependency group, not core deps: its cryptography dependency
+# ships no Intel-macOS wheels, so installing it on the laptop fails. Only the
+# Railway server needs it — start with `uv run --group server python mcp_server.py`.
+[dependency-groups]
+server = [
+    "fastmcp>=3.4",
+]

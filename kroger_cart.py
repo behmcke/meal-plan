@@ -22,6 +22,7 @@ import base64
 import json
 import os
 import sys
+import threading
 import time
 import urllib.parse
 import webbrowser
@@ -39,12 +40,12 @@ from pantry_filter import filter_pantry_items
 # ---------------------------------------------------------------------------
 
 ENV_PATH = Path(__file__).parent / ".env"
-PREFERRED_ITEMS_PATH = Path(__file__).parent / "data" / "preferred_items.json"
-PANTRY_PATH = Path(__file__).parent / "data" / "pantry.json"
-REDIRECT_URI = "http://localhost:8080/callback"
-TOKENS_PATH = Path.home() / ".kroger_tokens.json"
-
 load_dotenv(ENV_PATH)
+
+PREFERRED_ITEMS_PATH = Path(__file__).parent / "data" / "preferred_items.json"
+PANTRY_PATH = Path(os.environ.get("KROGER_PANTRY_PATH") or (Path(__file__).parent / "data" / "pantry.json"))
+REDIRECT_URI = "http://localhost:8080/callback"
+TOKENS_PATH = Path(os.environ.get("KROGER_TOKENS_PATH") or (Path.home() / ".kroger_tokens.json"))
 
 KROGER_BASE = "https://api.kroger.com/v1"
 AUTH_URL = f"{KROGER_BASE}/connect/oauth2/authorize"
@@ -263,6 +264,38 @@ def pick_location(access_token: str) -> str:
 # Auth entry point
 # ---------------------------------------------------------------------------
 
+# Kroger rotates the refresh token on every use and invalidates the old one, so
+# only one read-refresh-persist sequence may be in flight per process — two
+# concurrent server tool calls would otherwise both consume the same token.
+_token_refresh_lock = threading.Lock()
+
+
+def get_kroger_access_token(client_id: str, client_secret: str) -> tuple[str, str]:
+    """Headless auth for server use: volume-first refresh token, env seed on cold start.
+
+    Reads the latest refresh token from TOKENS_PATH (Railway volume), falling back to
+    the KROGER_REFRESH_TOKEN env seed only on cold start (empty volume). Persists the
+    rotated refresh token before returning so the next call reads the live token, not a
+    consumed one.
+    """
+    with _token_refresh_lock:
+        tokens = load_tokens()
+        refresh_token = tokens.get("refresh_token") or os.environ.get("KROGER_REFRESH_TOKEN")
+        if not refresh_token:
+            raise RuntimeError(
+                "No Kroger refresh token: set KROGER_REFRESH_TOKEN or seed the volume"
+            )
+        new_tokens = refresh_access_token(refresh_token, client_id, client_secret)
+        tokens["access_token"] = new_tokens["access_token"]
+        tokens["refresh_token"] = new_tokens.get("refresh_token", refresh_token)
+        location_id = os.environ.get("KROGER_LOCATION_ID") or tokens.get("location_id")
+        if not location_id:
+            raise RuntimeError("No Kroger location ID: set KROGER_LOCATION_ID")
+        tokens["location_id"] = location_id
+        save_tokens(tokens)
+        return tokens["access_token"], location_id
+
+
 def get_access_token_and_location(client_id: str, client_secret: str) -> tuple[str, str]:
     """Return (access_token, location_id), refreshing or running full OAuth as needed."""
     tokens = load_tokens()
@@ -371,7 +404,7 @@ def resolve_item(item: str, preferred: dict, location_id: str, access_token: str
     return {"item": item, "action": "add", "upc": upc, "desc": desc}
 
 
-def process_items(items: list[str], location_id: str, access_token: str) -> None:
+def process_items(items: list[str], location_id: str, access_token: str) -> dict:
     preferred = load_preferred_items()
     pantry = load_pantry()
 
@@ -388,7 +421,7 @@ def process_items(items: list[str], location_id: str, access_token: str) -> None
 
     items = [i.strip() for i in items if i.strip()]
     if not items:
-        return
+        return {"added": [], "buy_in_store": [], "not_found": []}
 
     # Parallel search phase — I/O-bound, so threads give a real speedup.
     print(f"Searching {len(items)} item(s)...")
@@ -399,6 +432,7 @@ def process_items(items: list[str], location_id: str, access_token: str) -> None
         ))
 
     # Serial cart-add phase — keeps per-item error recovery + readable output.
+    added = []
     not_found = []
     buy_in_store = []
 
@@ -409,6 +443,7 @@ def process_items(items: list[str], location_id: str, access_token: str) -> None
             try:
                 add_to_cart(r["upc"], access_token)
                 print(f"added → {r['desc']}")
+                added.append(item)
             except requests.HTTPError as e:
                 print(f"failed → {e}")
                 not_found.append(item)
@@ -428,6 +463,8 @@ def process_items(items: list[str], location_id: str, access_token: str) -> None
         print("Not found (add manually):")
         for item in not_found:
             print(f"  - {item}")
+
+    return {"added": added, "buy_in_store": buy_in_store, "not_found": not_found}
 
 # ---------------------------------------------------------------------------
 # Main

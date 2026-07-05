@@ -1,0 +1,13 @@
+[build]
+builder = "NIXPACKS"
+# Don't redeploy when create_recipe writes a manifest-only commit back via the
+# GitHub Contents API. Safe because the server reads recipes.md live from GitHub,
+# not from the frozen deploy checkout. The "**" include is required — Railway
+# negations only apply after a preceding inclusive rule. mobile-instructions.md
+# is likewise read live via get_instructions, so its edits don't need a redeploy.
+watchPatterns = ["**", "!data/recipes.md", "!data/mobile-instructions.md"]
+
+[deploy]
+# --group server pulls in fastmcp, which is deliberately excluded from core deps
+# (its cryptography dependency can't install on the Intel Mac).
+startCommand = "uv run --group server python mcp_server.py"
