@@ -6,13 +6,13 @@ from __future__ import annotations
 import base64
 import os
 import re
-from datetime import date
 
 import requests
 from fastmcp import FastMCP
 from fastmcp.server.auth.providers.github import GitHubProvider
 from fastmcp.server.dependencies import get_access_token
 
+import manifest
 import paprika
 from kroger_cart import (
     get_kroger_access_token,
@@ -101,33 +101,6 @@ def _github_put_file(path: str, content: str, sha: str, message: str) -> None:
     resp.raise_for_status()
 
 
-def _parse_uid_table(content: str) -> dict[str, str]:
-    """Return {recipe_name: uid} from the UID table in recipes.md."""
-    return {
-        name.strip(): uid.strip()
-        for name, uid in re.findall(r"\| (.+?) \| ([A-F0-9-]{36}) \|", content)
-    }
-
-
-def _refresh_untried_header(content: str) -> str:
-    """Rebuild the '**Untried count: N** (names)' header from the planning-pool table.
-
-    The header is a derived summary — any change to which rows are untried must
-    rebuild it, or the document contradicts its own table and readers answering
-    from the header enumeration silently drop recipes.
-    """
-    pool = re.search(
-        r"## Dinner / Mains \(planning pool\)(.*?)## Not for Planning", content, re.DOTALL
-    )
-    if not pool:
-        return content
-    names = re.findall(r"^\| \*\*(.+?)\*\* \| \*\*untried\*\* \|", pool.group(1), re.MULTILINE)
-    header = f"**Untried count: {len(names)}** ({', '.join(names)})  "
-    return re.sub(
-        r"^\*\*Untried count: \d+\*\*.*$", lambda _: header, content, count=1, flags=re.MULTILINE
-    )
-
-
 # ---------------------------------------------------------------------------
 # Tools
 # ---------------------------------------------------------------------------
@@ -168,7 +141,7 @@ def get_recipe_ingredients(recipe_names: list[str]) -> dict:
     """
     _require_authorized_user()
     content, _ = _github_get_file(RECIPES_PATH)
-    uid_map = _parse_uid_table(content)
+    uid_map = manifest.parse_uid_table(content)
     email, password = paprika.load_credentials()
     result = {}
     for name in recipe_names:
@@ -237,7 +210,7 @@ def create_recipe(
             f"**Last suggested format: {format}**",
             new_content,
         )
-        new_content = _refresh_untried_header(new_content)
+        new_content = manifest.refresh_untried_header(new_content)
         try:
             _github_put_file(RECIPES_PATH, new_content, sha, f"Add recipe: {name} [{uid}]")
             break
@@ -280,61 +253,24 @@ def sync_recipes() -> str:
     """
     _require_authorized_user()
     content, _ = _github_get_file(RECIPES_PATH)
-    uid_map = _parse_uid_table(content)
+    uid_map = manifest.parse_uid_table(content)
     email, password = paprika.load_credentials()
 
     paprika_data: dict[str, dict] = {}
     for name, uid in uid_map.items():
         try:
             r = paprika.api_get(f"/recipe/{uid}/", email, password)
-            paprika_data[name] = {
-                "rating": r.get("rating", 0),
-                "in_trash": r.get("in_trash", False),
-            }
         except Exception:
-            pass  # leave row unchanged if fetch fails
+            continue  # leave row unchanged if fetch fails
+        paprika_data[name] = {
+            "rating": r.get("rating", 0),
+            "in_trash": r.get("in_trash", False),
+        }
 
-    def stars(n: int) -> str | None:
-        return "⭐" * n if n > 0 else None
-
-    lines = content.splitlines(keepends=True)
-    new_lines = []
-    for line in lines:
-        if re.search(r"[A-F0-9]{8}-[A-F0-9]{4}-", line):
-            new_lines.append(line)
-            continue
-        matched = False
-        for name, data in paprika_data.items():
-            escaped = re.escape(name)
-            if not re.match(rf"^\| \*{{0,2}}{escaped}\*{{0,2}} \|", line):
-                continue
-            matched = True
-            if data["in_trash"]:
-                pass  # drop trashed recipe row
-            elif stars(data["rating"]) is None:
-                new_line = re.sub(
-                    rf"(\| )\*{{0,2}}({escaped})\*{{0,2}}( \| )\*{{0,2}}[^|]+?\*{{0,2}}( \|)",
-                    rf"\1**\2**\3**untried**\4",
-                    line,
-                )
-                new_lines.append(new_line)
-            else:
-                new_line = re.sub(
-                    rf"(\| )\*{{0,2}}({escaped})\*{{0,2}}( \| )\*{{0,2}}[^|]+?\*{{0,2}}( \|)",
-                    rf"\1\2\3{stars(data['rating'])}\4",
-                    line,
-                )
-                new_lines.append(new_line)
-            break
-        if not matched:
-            new_lines.append(line)
-
-    new_content = "".join(new_lines)
-    new_content = _refresh_untried_header(new_content)
-    new_content = re.sub(
-        r"_Last synced: \d{4}-\d{2}-\d{2}_",
-        f"_Last synced: {date.today()} (ephemeral — run sync_recipes.py on Mac to persist)_",
-        new_content,
+    new_content, _ = manifest.apply_sync(content, paprika_data)
+    new_content = manifest.refresh_untried_header(new_content)
+    new_content = manifest.update_last_synced(
+        new_content, " (ephemeral — run sync_recipes.py on Mac to persist)"
     )
     return new_content
 
