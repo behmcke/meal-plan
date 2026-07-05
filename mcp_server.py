@@ -194,30 +194,38 @@ def create_recipe(
         categories=paprika.DINNER_MAIN_CATEGORIES,
     )
     # Append manifest row to recipes.md, retry once on 409 (sha moved).
-    for attempt in range(2):
-        content, sha = _github_get_file(RECIPES_PATH)
-        # Insert manifest row at the end of the Dinner/Mains table.
-        insert_marker = "\n## Not for Planning"
-        if insert_marker not in content:
-            raise RuntimeError("Could not find '## Not for Planning' section in recipes.md")
-        idx = content.index(insert_marker)
-        new_content = content[:idx].rstrip("\n") + "\n" + manifest_row + "\n" + content[idx:]
-        # Append UID row to the UID table at the bottom.
-        new_content = new_content.rstrip("\n") + "\n" + f"| {name} | {uid} |\n"
-        # Update the format tracker the suggest-recipe flow uses to avoid repeats.
-        new_content = re.sub(
-            r"\*\*Last suggested format: [^*]+\*\*",
-            f"**Last suggested format: {format}**",
-            new_content,
-        )
-        new_content = manifest.refresh_untried_header(new_content)
-        try:
-            _github_put_file(RECIPES_PATH, new_content, sha, f"Add recipe: {name} [{uid}]")
-            break
-        except requests.HTTPError as e:
-            if e.response is not None and e.response.status_code == 409 and attempt == 0:
-                continue  # sha moved between GET and PUT; retry with fresh GET
-            raise
+    try:
+        for attempt in range(2):
+            content, sha = _github_get_file(RECIPES_PATH)
+            # Insert manifest row at the end of the Dinner/Mains table.
+            insert_marker = "\n## Not for Planning"
+            if insert_marker not in content:
+                raise RuntimeError("Could not find '## Not for Planning' section in recipes.md")
+            idx = content.index(insert_marker)
+            new_content = content[:idx].rstrip("\n") + "\n" + manifest_row + "\n" + content[idx:]
+            # Append UID row to the UID table at the bottom.
+            new_content = new_content.rstrip("\n") + "\n" + f"| {name} | {uid} |\n"
+            # Update the format tracker the suggest-recipe flow uses to avoid repeats.
+            new_content = re.sub(
+                r"\*\*Last suggested format: [^*]+\*\*",
+                f"**Last suggested format: {format}**",
+                new_content,
+            )
+            new_content = manifest.refresh_untried_header(new_content)
+            try:
+                _github_put_file(RECIPES_PATH, new_content, sha, f"Add recipe: {name} [{uid}]")
+                break
+            except requests.HTTPError as e:
+                if e.response is not None and e.response.status_code == 409 and attempt == 0:
+                    continue  # sha moved between GET and PUT; retry with fresh GET
+                raise
+    except Exception as e:
+        raise RuntimeError(
+            f"Recipe '{name}' ({uid}) WAS created in Paprika, but updating recipes.md "
+            f"on GitHub failed: {e}. Do not create the recipe again — add its rows to "
+            f"recipes.md manually instead. Dinner/Mains row: {manifest_row} — "
+            f"UID table row: | {name} | {uid} |"
+        ) from e
     return uid
 
 
