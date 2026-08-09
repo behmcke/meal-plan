@@ -5,7 +5,7 @@ Synced from Paprika via the v1 API. Tried/untried status is determined by rating
 **Untried count: 10** (Chickpea Spinach Curry (Chana Palak Masala), Gigantes Plaki, Mujadara, Turkish Red Lentil Soup with Mint, Vegan Pho, Paneer Tikka, Veggie & Halloumi Kabobs, Spring Veggie Stir-Fry, Mushroom Risotto, Veggie Sushi Bowls)  
 _Last synced: 2026-07-05_
 
-**Last suggested format: bowl** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
+**Last suggested format: smoothie** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
 
 ---
 
@@ -39,6 +39,7 @@ _Last synced: 2026-07-05_
 | **Spring Veggie Stir-Fry** | **untried** | stir-fry | Chinese-American | ~35 min | Adapted from Cookie & Kate; baked tofu added for protein (not in original, which is a side dish); honey reduced from 2 tbsp to 1 tbsp; heat adjustable via red pepper flakes |
 | **Mushroom Risotto** | **untried** | risotto | Italian | ~45 min | Stovetop, needs constant stirring; mixed mushrooms; light on protein — pair with a bean/chickpea side |
 | **Veggie Sushi Bowls** | **untried** | bowl | Japanese | ~55 min | Spicy mayo drizzle; edamame for protein |
+| Vanilla Chai Inflammacore Smoothie | — | Breakfast/Snack | — | smoothie | — | ~5 min | Protein smoothie, not a dinner main |
 
 ## Not for Planning
 
@@ -104,3 +105,4 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Spring Veggie Stir-Fry | FB1651F4-8697-4693-8C64-EC0128BE4E50 |
 | Mushroom Risotto | 47DBA1A8-D322-40D3-9881-4276743CBB8B |
 | Veggie Sushi Bowls | BD687DB5-1A0D-4CEA-8580-00ABFBFA5528 |
+| Vanilla Chai Inflammacore Smoothie | ADC2F2F5-31E1-4C30-A8A4-1357A0039796 |
