@@ -2,10 +2,10 @@
 
 Synced from Paprika via the v1 API. Tried/untried status is determined by rating in Paprika — fetch via the API to get current ratings.
 
-**Untried count: 12** (Chickpea Spinach Curry (Chana Palak Masala), Gigantes Plaki, Mujadara, Turkish Red Lentil Soup with Mint, Vegan Pho, Paneer Tikka, Veggie & Halloumi Kabobs, Spring Veggie Stir-Fry, Mushroom Risotto, Veggie Sushi Bowls, Thanksgiving Mac 'n Cheese, Warming Miso Broccoli Soup)  
+**Untried count: 13** (Chickpea Spinach Curry (Chana Palak Masala), Gigantes Plaki, Mujadara, Turkish Red Lentil Soup with Mint, Vegan Pho, Paneer Tikka, Veggie & Halloumi Kabobs, Spring Veggie Stir-Fry, Mushroom Risotto, Veggie Sushi Bowls, Thanksgiving Mac 'n Cheese, Warming Miso Broccoli Soup, Caramelised Onion Pasta with Crispy Tofu Fillets)  
 _Last synced: 2026-07-05_
 
-**Last suggested format: soup** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
+**Last suggested format: pasta** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
 
 ---
 
@@ -42,6 +42,7 @@ _Last synced: 2026-07-05_
 | Vanilla Chai Inflammacore Smoothie | — | Breakfast/Snack | — | smoothie | — | ~5 min | Protein smoothie, not a dinner main |
 | **Thanksgiving Mac 'n Cheese** | **untried** | baked | American | ~1 hr | Cheddar + Gruyere; panko-Parmesan topping; shred cheese yourself |
 | **Warming Miso Broccoli Soup** | **untried** | soup | Fusion | ~40 min | Silken tofu + cashew creamy base; needs blender; crispy broccoli leaf garnish |
+| **Caramelised Onion Pasta with Crispy Tofu Fillets** | **untried** | pasta | Fusion | ~55 min | Serves 2; slow-caramelised onion + oat cream sauce, floured crispy tofu; needs chilli crisp |
 
 ## Not for Planning
 
@@ -110,3 +111,4 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Vanilla Chai Inflammacore Smoothie | ADC2F2F5-31E1-4C30-A8A4-1357A0039796 |
 | Thanksgiving Mac 'n Cheese | 8D40D910-C301-4766-8E7C-83E7FFEEAB3E |
 | Warming Miso Broccoli Soup | 47340D6E-E29B-4F5D-8BF6-7B18F5789AD9 |
+| Caramelised Onion Pasta with Crispy Tofu Fillets | 2CB90EE3-7387-470A-864E-301137EE0270 |
