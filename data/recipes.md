@@ -2,10 +2,10 @@
 
 Synced from Paprika via the v1 API. Tried/untried status is determined by rating in Paprika — fetch via the API to get current ratings.
 
-**Untried count: 11** (Chickpea Spinach Curry (Chana Palak Masala), Gigantes Plaki, Mujadara, Turkish Red Lentil Soup with Mint, Vegan Pho, Paneer Tikka, Veggie & Halloumi Kabobs, Spring Veggie Stir-Fry, Mushroom Risotto, Veggie Sushi Bowls, Thanksgiving Mac 'n Cheese)  
+**Untried count: 12** (Chickpea Spinach Curry (Chana Palak Masala), Gigantes Plaki, Mujadara, Turkish Red Lentil Soup with Mint, Vegan Pho, Paneer Tikka, Veggie & Halloumi Kabobs, Spring Veggie Stir-Fry, Mushroom Risotto, Veggie Sushi Bowls, Thanksgiving Mac 'n Cheese, Warming Miso Broccoli Soup)  
 _Last synced: 2026-07-05_
 
-**Last suggested format: baked** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
+**Last suggested format: soup** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
 
 ---
 
@@ -41,6 +41,7 @@ _Last synced: 2026-07-05_
 | **Veggie Sushi Bowls** | **untried** | bowl | Japanese | ~55 min | Spicy mayo drizzle; edamame for protein |
 | Vanilla Chai Inflammacore Smoothie | — | Breakfast/Snack | — | smoothie | — | ~5 min | Protein smoothie, not a dinner main |
 | **Thanksgiving Mac 'n Cheese** | **untried** | baked | American | ~1 hr | Cheddar + Gruyere; panko-Parmesan topping; shred cheese yourself |
+| **Warming Miso Broccoli Soup** | **untried** | soup | Fusion | ~40 min | Silken tofu + cashew creamy base; needs blender; crispy broccoli leaf garnish |
 
 ## Not for Planning
 
@@ -108,3 +109,4 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Veggie Sushi Bowls | BD687DB5-1A0D-4CEA-8580-00ABFBFA5528 |
 | Vanilla Chai Inflammacore Smoothie | ADC2F2F5-31E1-4C30-A8A4-1357A0039796 |
 | Thanksgiving Mac 'n Cheese | 8D40D910-C301-4766-8E7C-83E7FFEEAB3E |
+| Warming Miso Broccoli Soup | 47340D6E-E29B-4F5D-8BF6-7B18F5789AD9 |
