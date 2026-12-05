@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import os
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -39,11 +40,32 @@ def load_credentials() -> tuple[str, str]:
     return email, password
 
 
+GET_TIMEOUT = 30
+GET_ATTEMPTS = 3
+
+
 def api_get(path: str, email: str, password: str) -> dict:
-    """GET a Paprika API endpoint and return the 'result' value."""
-    resp = requests.get(f"{BASE_URL}{path.lstrip('/')}", auth=(email, password), timeout=15)
-    resp.raise_for_status()
-    return resp.json().get("result", {})
+    """GET a Paprika API endpoint and return the 'result' value.
+
+    Paprika's API intermittently stalls or returns 5xx; timeouts, connection
+    errors, and 5xx responses are retried with backoff. 4xx (e.g. 404 for a
+    deleted recipe) is raised immediately.
+    """
+    url = f"{BASE_URL}{path.lstrip('/')}"
+    for attempt in range(1, GET_ATTEMPTS + 1):
+        try:
+            resp = requests.get(url, auth=(email, password), timeout=GET_TIMEOUT)
+            if resp.status_code >= 500 and attempt < GET_ATTEMPTS:
+                raise requests.HTTPError(response=resp)
+            resp.raise_for_status()
+            return resp.json().get("result", {})
+        except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as e:
+            retryable = not isinstance(e, requests.HTTPError) or (
+                e.response is not None and e.response.status_code >= 500
+            )
+            if not retryable or attempt == GET_ATTEMPTS:
+                raise
+            time.sleep(2 ** attempt)
 
 
 def api_post_recipe(recipe: dict, email: str, password: str) -> None:
