@@ -2,8 +2,8 @@
 
 Synced from Paprika via the v1 API. Tried/untried status is determined by rating in Paprika — fetch via the API to get current ratings.
 
-**Untried count: 13** (Chickpea Spinach Curry (Chana Palak Masala), Gigantes Plaki, Mujadara, Turkish Red Lentil Soup with Mint, Vegan Pho, Paneer Tikka, Veggie & Halloumi Kabobs, Spring Veggie Stir-Fry, Mushroom Risotto, Veggie Sushi Bowls, Thanksgiving Mac 'n Cheese, Warming Miso Broccoli Soup, Caramelised Onion Pasta with Crispy Tofu Fillets)  
-_Last synced: 2026-07-05_
+**Untried count: 5** (Chickpea Spinach Curry (Chana Palak Masala), Vegan Pho, Mushroom Risotto, Caramelised Onion Pasta with Crispy Tofu Fillets, Warming Miso Broccoli Soup)  
+_Last synced: 2026-12-05_
 
 **Last suggested format: pasta** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
 
@@ -13,7 +13,6 @@ _Last synced: 2026-07-05_
 
 | Recipe | Rating | Format | Cuisine | Cook Time | Notes |
 |--------|--------|--------|---------|-----------|-------|
-| Bolognese | ⭐⭐⭐⭐ | pasta | Italian | ~30 min | Vegetarian version |
 | Cabbage Fried Rice | ⭐⭐⭐⭐⭐ | fried rice | East Asian | |
 | Cheddar Broccoli Cauliflower Soup | ⭐⭐⭐⭐ | soup | American | ~35 min |
 | **Chickpea Spinach Curry (Chana Palak Masala)** | **untried** | curry | Indian | ~25 min |
@@ -28,21 +27,16 @@ _Last synced: 2026-07-05_
 | Red Curry with Vegetables | ⭐⭐⭐⭐⭐ | curry | Thai | ~20 min |
 | Thai Panang Curry with Vegetables | ⭐⭐⭐⭐⭐ | curry | Thai | ~45 min | Peanut-forward; richer than red curry; use vegan panang paste |
 | Easy Tofu Pad Thai | ⭐⭐⭐⭐⭐ | noodles | Thai | ~30 min | Coconut aminos + tamarind sauce |
-| **Gigantes Plaki** | **untried** | baked | Greek | ~40 min | Butter beans in tomato sauce; top with feta |
-| **Mujadara** | **untried** | grain | Lebanese | ~45 min | Lentils + rice topped with crispy caramelized onions |
 | Tofu Triangles w/Peanut Noodles | ⭐⭐⭐⭐⭐ | noodles | East Asian | |
-| **Turkish Red Lentil Soup with Mint** | **untried** | soup | Turkish/Middle Eastern | ~1 hr | Immersion blender; swap chicken→veg stock already done |
-| Tomato Gnocchi Soup | ⭐⭐⭐⭐ | soup | Italian | ~35 min |
 | **Vegan Pho** | **untried** | soup | Vietnamese | ~1 hr | Broth can be made ahead; broil onion + ginger first |
-| **Paneer Tikka** | **untried** | grilled | Indian | ~35 min | Skewers; marinate paneer 2+ hr ahead, then grill (or bake 450°F + broil); whole-ingredient yogurt-spice marinade |
-| **Veggie & Halloumi Kabobs** | **untried** | grilled | Mediterranean | ~25 min | Skewers; clean oil-oregano-garlic marinade; halloumi protein |
-| **Spring Veggie Stir-Fry** | **untried** | stir-fry | Chinese-American | ~35 min | Adapted from Cookie & Kate; baked tofu added for protein (not in original, which is a side dish); honey reduced from 2 tbsp to 1 tbsp; heat adjustable via red pepper flakes |
+| Paneer Tikka | ⭐⭐⭐⭐⭐ | grilled | Indian | ~35 min | Skewers; marinate paneer 2+ hr ahead, then grill (or bake 450°F + broil); whole-ingredient yogurt-spice marinade |
+| Veggie & Halloumi Kabobs | ⭐⭐⭐⭐ | grilled | Mediterranean | ~25 min | Skewers; clean oil-oregano-garlic marinade; halloumi protein |
 | **Mushroom Risotto** | **untried** | risotto | Italian | ~45 min | Stovetop, needs constant stirring; mixed mushrooms; light on protein — pair with a bean/chickpea side |
-| **Veggie Sushi Bowls** | **untried** | bowl | Japanese | ~55 min | Spicy mayo drizzle; edamame for protein |
-| Vanilla Chai Inflammacore Smoothie | — | Breakfast/Snack | — | smoothie | — | ~5 min | Protein smoothie, not a dinner main |
-| **Thanksgiving Mac 'n Cheese** | **untried** | baked | American | ~1 hr | Cheddar + Gruyere; panko-Parmesan topping; shred cheese yourself |
-| **Warming Miso Broccoli Soup** | **untried** | soup | Fusion | ~40 min | Silken tofu + cashew creamy base; needs blender; crispy broccoli leaf garnish |
-| **Caramelised Onion Pasta with Crispy Tofu Fillets** | **untried** | pasta | Fusion | ~55 min | Serves 2; slow-caramelised onion + oat cream sauce, floured crispy tofu; needs chilli crisp |
+| Cheesy Orzo With Leeks | ⭐⭐⭐⭐ | pasta | American | ~45 min | Leeks sautéed 15–20 min, then gruyère/cheddar/parm béchamel; protein from cheese only — rich, pair with a green side |
+| **Caramelised Onion Pasta with Crispy Tofu Fillets** | **untried** | pasta | Italian fusion | ~55 min | Onions cook low and slow 20–25 min; flour-dredged pan-fried tofu fillets; creamy sauce with chilli crisp + soy; serves 2 — double it for leftover lunches |
+| Minestrone Soup | ⭐⭐⭐⭐⭐ | soup | Italian | ~50 min | Cannellini beans + parm rind; keep the pasta separate for leftovers; freezes well without pasta |
+| **Warming Miso Broccoli Soup** | **untried** | soup | Asian fusion | ~40 min | Blended creamy soup; protein from silken tofu + cashews; needs an immersion or countertop blender |
+| Miso Aubergine + Sesame Chickpea Platter | ⭐⭐⭐⭐⭐ | roasted | Asian fusion | ~30 min | Miso-glazed roasted eggplant halves over garlicky sesame chickpeas; oven or air fryer; Chinese/Japanese eggplants work well |
 
 ## Not for Planning
 
@@ -62,6 +56,10 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Sugar Cookies | ⭐⭐⭐⭐⭐ | Dessert |
 | Tiramisu | ⭐⭐⭐⭐⭐ | Dessert |
 | Ranch Dressing | ⭐⭐⭐⭐⭐ | Condiment |
+| Energy Bites | ⭐⭐⭐⭐ | Snack |
+| Green Salad with Apples, Cranberries and Pepitas | ⭐⭐⭐⭐⭐ | Side dish |
+| Thanksgiving Mac 'n Cheese | ⭐⭐⭐⭐⭐ | Side dish (holiday) |
+| **Potato Soup** | **untried** | Not vegetarian (bacon + chicken broth) |
 
 ---
 
@@ -107,8 +105,14 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Veggie & Halloumi Kabobs | B3D14740-CCA1-4B43-95E4-D8867112134A |
 | Spring Veggie Stir-Fry | FB1651F4-8697-4693-8C64-EC0128BE4E50 |
 | Mushroom Risotto | 47DBA1A8-D322-40D3-9881-4276743CBB8B |
+| Cheesy Orzo With Leeks | 7E6A54AF-7C36-46D3-891B-D6C955DA774B |
+| Energy Bites | EBC4572E-723F-4560-9172-F7D00C7AE47B |
+| Miso Aubergine + Sesame Chickpea Platter | 1F6D4849-7288-4E21-8E06-65CA0E51127E |
 | Veggie Sushi Bowls | BD687DB5-1A0D-4CEA-8580-00ABFBFA5528 |
-| Vanilla Chai Inflammacore Smoothie | ADC2F2F5-31E1-4C30-A8A4-1357A0039796 |
-| Thanksgiving Mac 'n Cheese | 8D40D910-C301-4766-8E7C-83E7FFEEAB3E |
-| Warming Miso Broccoli Soup | 47340D6E-E29B-4F5D-8BF6-7B18F5789AD9 |
 | Caramelised Onion Pasta with Crispy Tofu Fillets | 2CB90EE3-7387-470A-864E-301137EE0270 |
+| Green Salad with Apples, Cranberries and Pepitas | 5E1C6521-B869-4ABF-9667-DC7AF2432BE3 |
+| Minestrone Soup | 2A867D73-41D6-47A5-BB0D-9C9F354828A1 |
+| Warming Miso Broccoli Soup | 47340D6E-E29B-4F5D-8BF6-7B18F5789AD9 |
+| Thanksgiving Mac 'n Cheese | 8D40D910-C301-4766-8E7C-83E7FFEEAB3E |
+| Vanilla Chai Inflammacore Smoothie | ADC2F2F5-31E1-4C30-A8A4-1357A0039796 |
+| Potato Soup | 01A24720-2163-7000-9EFE-E89D92844DBF |
