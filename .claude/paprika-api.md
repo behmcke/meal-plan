@@ -6,7 +6,7 @@ The unofficial Paprika v1 API supports both read and write access to the recipe 
 
 - **List all recipe UIDs:** `GET /recipes/`
 - **Fetch a single recipe:** `GET /recipe/{uid}/`
-- **List categories:** `GET /categories/`
+- **List categories:** `GET /categories/` — each category has a `cookbook_uid` (Paprika 4)
 - **Create or update a recipe:** `POST /recipe/{uid}/` — multipart/form-data with a `data` field containing gzipped JSON of the full recipe
 
 Base URL: `https://www.paprikaapp.com/api/v1/sync`
@@ -24,7 +24,20 @@ All live in `paprika.py` in the project root:
 - `trash_recipe(uid)` — soft-deletes by re-pushing with `in_trash=True`
 - `api_post_recipe(recipe_dict, email, password)` — low-level push (used by the two above)
 
-For dinner mains, pass `categories=DINNER_MAIN_CATEGORIES` (the "Dinners" and "Vegetarian" UIDs for this household's account).
+## Cookbooks (Paprika 4)
+
+Each recipe belongs to one cookbook via its `cookbook_uid`. The UIDs are constants in `paprika.py`:
+
+| Cookbook | Constant | Holds |
+|---|---|---|
+| Sethi House Cooks | `COOKBOOK_SETHI_HOUSE_COOKS` | All tried vegetarian dinner recipes |
+| Test Kitchen | `COOKBOOK_TEST_KITCHEN` | New recipes to try. Betsy moves keepers to Sethi House Cooks by hand |
+| Just Desserts | `COOKBOOK_JUST_DESSERTS` | Desserts |
+| My Cookbook | `cookbook_uid: null` | Everything else: salads, snacks, breakfast, non-veg |
+
+Remy plans only from Sethi House Cooks and Test Kitchen (`PLANNING_COOKBOOKS`). My Cookbook and Just Desserts are ignored unless Betsy asks for something in them. The Salad, Snack, Non-veg and Breakfast categories belong to My Cookbook.
+
+The API has no endpoint that lists cookbooks, so their names can't be read: the UIDs were taken from recipes' `cookbook_uid`. Renaming a cookbook in the app keeps its UID; deleting and recreating one changes it, and the constants then need updating.
 
 ## Important notes
 
@@ -36,4 +49,4 @@ For dinner mains, pass `categories=DINNER_MAIN_CATEGORIES` (the "Dinners" and "V
 ## When to use
 
 - **Adding a new recipe:** `create_recipe(...)` — called by `/suggest-recipe` after Betsy confirms a choice.
-- **Re-syncing manifest:** run `uv run sync_recipes.py` to refresh `data/recipes.md` from Paprika (updates ratings, drops trashed recipes).
+- **Re-syncing manifest:** run `uv run sync_recipes.py` to refresh `data/recipes.md` from Paprika (tried/untried from cookbook, cookbook moves, renames, trashed recipes, recipes created in the app).

@@ -63,12 +63,11 @@ The interaction model is conversational: Betsy describes what she wants ("we hav
 Paprika is read and written via the **unofficial Paprika v1 API** — see `.claude/paprika-api.md` for endpoints, auth details, and the `paprika.create_recipe(...)` helper used by `/suggest-recipe` to push new recipes directly.
 
 ### Recipe Manifest
-The project maintains a local **`data/recipes.md`** as a running manifest of what's in Paprika. This is the source of truth Claude uses for day-to-day planning and variety checks.
+The project maintains **`data/recipes.md`**, Claude's index of what's in Paprika. Betsy doesn't read it; it exists so Claude can find recipes and plan without fetching the whole library from the slow Paprika API (about 3 minutes for every recipe). It holds the planning pool (with format, cuisine, cook time and notes for variety checks) and a name → UID table for every recipe.
 
 **Keeping it in sync:**
 - Claude updates `data/recipes.md` whenever it adds a recipe via the Paprika API
-- Betsy updates the `tried` status in `data/recipes.md` when a recipe has been cooked and rated in Paprika (a quick note in the conversation is enough — Claude will update the file)
-- To do a full re-sync from Paprika, run `uv run sync_recipes.py` (any directory works) — it fetches current ratings, removes trashed/deleted recipes, and auto-adds recipes created directly in the Paprika app (with placeholder Format/Cuisine cells for Claude to fill in)
+- To do a full re-sync from Paprika, run `uv run sync_recipes.py` (any directory works) — it sets tried/untried from each recipe's cookbook, follows recipes moved into or out of the planning cookbooks, renames rows to match names changed in the app, removes trashed/deleted recipes, and adds recipes created directly in the app. New planning-pool rows get Format/Cuisine/protein from their Paprika categories; Claude fills in any `?` cells that remain
 
 ### Kroger Integration
 Complete. The workflow: Claude generates a consolidated ingredient list → `kroger_cart.py` filters pantry items, looks up preferred products, and adds everything to a Kroger delivery cart.
@@ -93,9 +92,16 @@ Complete. The workflow: Claude generates a consolidated ingredient list → `kro
 
 ## Recipe Library Rules
 
-**Recipes excluded from planning:** Only dinner mains are included in meal suggestions. Non-vegetarian recipes, sides, desserts, and condiments are tracked in Paprika but must never be suggested. Only pull from the "Dinner / Mains" planning pool section in `data/recipes.md`.
+**Paprika cookbooks:**
+- **Sethi House Cooks** holds all of the household's vegetarian dinner recipes.
+- **Test Kitchen** is where every new recipe goes. Betsy moves a recipe to Sethi House Cooks by hand once it's been cooked and liked.
+- **My Cookbook** and **Just Desserts** are ignored by Remy unless Betsy specifically asks for something in them. My Cookbook holds salads, snacks, breakfast, and non-veg recipes; the Salad, Snack, Non-veg and Breakfast categories belong only there.
 
-**Tried vs. untried:** A recipe with a rating in Paprika has been cooked; a recipe without a rating has not.
+**Planning pool:** Only pull meal suggestions from the "Dinner / Mains" planning pool in `data/recipes.md`, which mirrors the Sethi House Cooks and Test Kitchen cookbooks. A Notes cell reading "No protein — pair with a protein side" means that meal needs a protein side in the plan.
+
+**Tried vs. untried:** A recipe in Sethi House Cooks has been tried and kept, whether or not it has a rating. A recipe in Test Kitchen is untried. Ratings aren't tracked.
+
+**Betsy's filing is authoritative.** Never suggest moving a recipe to another cookbook or tagging it differently.
 
 **Finding new recipes:** Any request to find or add a new recipe — whether Betsy invokes `/suggest-recipe` directly or asks conversationally — should run the `/suggest-recipe` skill. Always present options for Betsy to choose from before adding anything to Paprika.
 

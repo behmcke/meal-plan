@@ -1,8 +1,8 @@
 # Recipe Manifest
 
-Synced from Paprika via the v1 API. Tried/untried status is determined by rating in Paprika — fetch via the API to get current ratings.
+Claude's index of the Paprika library, kept current by `sync_recipes.py`. The planning pool mirrors the Sethi House Cooks (tried) and Test Kitchen (untried) cookbooks; the UID table at the bottom covers every recipe, including My Cookbook and Just Desserts.
 
-**Untried count: 5** (Chickpea Spinach Curry (Chana Palak Masala), Vegan Pho, Mushroom Risotto, Caramelised Onion Pasta with Crispy Tofu Fillets, Warming Miso Broccoli Soup)  
+**Untried count: 6** (Chickpea Spinach Curry (Chana Palak Masala), Vegan Pho, Mushroom Risotto, Caramelised Onion Pasta with Crispy Tofu Fillets, Fattoush Salad, Potato Soup)  
 _Last synced: 2026-12-05_
 
 **Last suggested format: pasta** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
@@ -11,55 +11,35 @@ _Last synced: 2026-12-05_
 
 ## Dinner / Mains (planning pool)
 
-| Recipe | Rating | Format | Cuisine | Cook Time | Notes |
+| Recipe | Status | Format | Cuisine | Cook Time | Notes |
 |--------|--------|--------|---------|-----------|-------|
-| Cabbage Fried Rice | ⭐⭐⭐⭐⭐ | fried rice | East Asian | |
-| Cheddar Broccoli Cauliflower Soup | ⭐⭐⭐⭐ | soup | American | ~35 min |
-| **Chickpea Spinach Curry (Chana Palak Masala)** | **untried** | curry | Indian | ~25 min |
-| Chili | ⭐⭐⭐⭐⭐ | stew | American | |
-| Eggplant Parmesan | ⭐⭐⭐⭐⭐ | baked | Italian | |
-| Enchiladas | ⭐⭐⭐⭐⭐ | baked | Mexican | |
-| Goat Cheese Burrito | ⭐⭐⭐⭐ | wrap | Mexican | |
-| Halloumi Wraps | ⭐⭐⭐⭐⭐ | wrap | Mediterranean | |
-| Mexican Burritos | ⭐⭐⭐⭐ | wrap | Mexican | ~25 min |
-| Patty Melts | ⭐⭐⭐⭐ | sandwich | American | |
-| Pav Bhaji | ⭐⭐⭐⭐ | mash | Indian | |
-| Red Curry with Vegetables | ⭐⭐⭐⭐⭐ | curry | Thai | ~20 min |
-| Thai Panang Curry with Vegetables | ⭐⭐⭐⭐⭐ | curry | Thai | ~45 min | Peanut-forward; richer than red curry; use vegan panang paste |
-| Easy Tofu Pad Thai | ⭐⭐⭐⭐⭐ | noodles | Thai | ~30 min | Coconut aminos + tamarind sauce |
-| Tofu Triangles w/Peanut Noodles | ⭐⭐⭐⭐⭐ | noodles | East Asian | |
-| **Vegan Pho** | **untried** | soup | Vietnamese | ~1 hr | Broth can be made ahead; broil onion + ginger first |
-| Paneer Tikka | ⭐⭐⭐⭐⭐ | grilled | Indian | ~35 min | Skewers; marinate paneer 2+ hr ahead, then grill (or bake 450°F + broil); whole-ingredient yogurt-spice marinade |
-| Veggie & Halloumi Kabobs | ⭐⭐⭐⭐ | grilled | Mediterranean | ~25 min | Skewers; clean oil-oregano-garlic marinade; halloumi protein |
-| **Mushroom Risotto** | **untried** | risotto | Italian | ~45 min | Stovetop, needs constant stirring; mixed mushrooms; light on protein — pair with a bean/chickpea side |
-| Cheesy Orzo With Leeks | ⭐⭐⭐⭐ | pasta | American | ~45 min | Leeks sautéed 15–20 min, then gruyère/cheddar/parm béchamel; protein from cheese only — rich, pair with a green side |
-| **Caramelised Onion Pasta with Crispy Tofu Fillets** | **untried** | pasta | Italian fusion | ~55 min | Onions cook low and slow 20–25 min; flour-dredged pan-fried tofu fillets; creamy sauce with chilli crisp + soy; serves 2 — double it for leftover lunches |
-| Minestrone Soup | ⭐⭐⭐⭐⭐ | soup | Italian | ~50 min | Cannellini beans + parm rind; keep the pasta separate for leftovers; freezes well without pasta |
-| **Warming Miso Broccoli Soup** | **untried** | soup | Asian fusion | ~40 min | Blended creamy soup; protein from silken tofu + cashews; needs an immersion or countertop blender |
-| Miso Aubergine + Sesame Chickpea Platter | ⭐⭐⭐⭐⭐ | roasted | Asian fusion | ~30 min | Miso-glazed roasted eggplant halves over garlicky sesame chickpeas; oven or air fryer; Chinese/Japanese eggplants work well |
-
-## Not for Planning
-
-These are excluded from meal suggestions — not dinner mains, or not for the household.
-
-| Recipe | Rating | Reason |
-|--------|--------|--------|
-| Meatballs | ⭐⭐⭐⭐⭐ | Not vegetarian |
-| Zuppa Toscana Soup | ⭐⭐⭐⭐⭐ | Not vegetarian |
-| Brussels Sprout Salad with Maple Balsamic Dressing | ⭐⭐⭐⭐ | Side dish |
-| **Fattoush Salad** | **untried** | Side dish |
-| Mexican Black Beans | ⭐⭐⭐⭐⭐ | Side dish |
-| Pumpkin Brie | ⭐⭐⭐⭐⭐ | Side dish / appetizer |
-| Spiced Roasted Eggplant | ⭐⭐⭐⭐⭐ | Side dish |
-| Crinkle Cookies | ⭐⭐⭐⭐⭐ | Dessert |
-| Molasses Cookies | ⭐⭐⭐⭐⭐ | Dessert |
-| Sugar Cookies | ⭐⭐⭐⭐⭐ | Dessert |
-| Tiramisu | ⭐⭐⭐⭐⭐ | Dessert |
-| Ranch Dressing | ⭐⭐⭐⭐⭐ | Condiment |
-| Energy Bites | ⭐⭐⭐⭐ | Snack |
-| Green Salad with Apples, Cranberries and Pepitas | ⭐⭐⭐⭐⭐ | Side dish |
-| Thanksgiving Mac 'n Cheese | ⭐⭐⭐⭐⭐ | Side dish (holiday) |
-| **Potato Soup** | **untried** | Not vegetarian (bacon + chicken broth) |
+| Cabbage Fried Rice | tried | fried rice | East Asian | |
+| Cheddar Broccoli Cauliflower Soup | tried | soup | American | ~35 min | No protein — pair with a protein side |
+| Chickpea Spinach Curry (Chana Palak Masala) | untried | curry | Indian | ~25 min |
+| Chili | tried | stew | American | |
+| Eggplant Parmesan | tried | baked | Italian | | No protein — pair with a protein side |
+| Enchiladas | tried | baked | Mexican | |
+| Goat Cheese Burrito | tried | wrap | Mexican | |
+| Halloumi Wraps | tried | wrap | Mediterranean | |
+| Mexican Burritos | tried | wrap | Mexican | ~25 min |
+| Patty Melts | tried | sandwich | American | |
+| Pav Bhaji | tried | mash | Indian | | No protein — pair with a protein side |
+| Red Curry with Vegetables | tried | curry | Thai | ~20 min |
+| Panang Curry | tried | curry | Thai | ~45 min | Peanut-forward; richer than red curry; use vegan panang paste |
+| Pad Thai | tried | noodles | Thai | ~30 min | Coconut aminos + tamarind sauce |
+| Tofu Triangles w/Peanut Noodles | tried | noodles | East Asian | |
+| Vegan Pho | untried | soup | Vietnamese | ~1 hr | Broth can be made ahead; broil onion + ginger first |
+| Paneer Tikka | tried | grilled | Indian | ~35 min | Skewers; marinate paneer 2+ hr ahead, then grill (or bake 450°F + broil); whole-ingredient yogurt-spice marinade |
+| Veggie & Halloumi Kabobs | tried | grilled | Mediterranean | ~25 min | Skewers; clean oil-oregano-garlic marinade; halloumi protein |
+| Mushroom Risotto | untried | risotto | Italian | ~45 min | Stovetop, needs constant stirring; mixed mushrooms; light on protein — pair with a bean/chickpea side |
+| Cheesy Orzo With Leeks | tried | pasta | American | ~45 min | Leeks sautéed 15–20 min, then gruyère/cheddar/parm béchamel; protein from cheese only — rich, pair with a green side |
+| Caramelised Onion Pasta with Crispy Tofu Fillets | untried | pasta | Italian fusion | ~55 min | Onions cook low and slow 20–25 min; flour-dredged pan-fried tofu fillets; creamy sauce with chilli crisp + soy; serves 2 — double it for leftover lunches |
+| Minestrone Soup | tried | soup | Italian | ~50 min | Cannellini beans + parm rind; keep the pasta separate for leftovers; freezes well without pasta |
+| Miso Broccoli Soup | tried | soup | Asian fusion | ~40 min | Blended creamy soup; protein from silken tofu + cashews; needs an immersion or countertop blender |
+| Miso Aubergine + Sesame Chickpea Platter | tried | roasted | Asian fusion | ~30 min | Miso-glazed roasted eggplant halves over garlicky sesame chickpeas; oven or air fryer; Chinese/Japanese eggplants work well |
+| Fattoush Salad | untried | salad | Middle Eastern | 20 min | No protein — pair with a protein side |
+| Spiced Roasted Eggplant | tried | pasta | Italian |  | No protein — pair with a protein side |
+| Potato Soup | untried | soup | American | 30 min | Contains bacon + chicken broth |
 
 ---
 
@@ -88,8 +68,8 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Pumpkin Brie | B734B70E-A091-4972-AB65-88BE70510477 |
 | Ranch Dressing | 0DC05CC7-690E-414F-AF26-8141C33328F7 |
 | Red Curry with Vegetables | D60ED26D-27E6-4981-A7C7-2C9B1EA58D4B |
-| Thai Panang Curry with Vegetables | 19C58ADB-B27C-4196-86B1-45CA48F29E02 |
-| Easy Tofu Pad Thai | 60036A8B-7A39-4E29-9E1D-BB7A64A09D8D |
+| Panang Curry | 19C58ADB-B27C-4196-86B1-45CA48F29E02 |
+| Pad Thai | 60036A8B-7A39-4E29-9E1D-BB7A64A09D8D |
 | Spiced Roasted Eggplant | 75A7D409-AD54-4ABC-9386-1F5193B24691 |
 | Sugar Cookies | 16E90AEC-5359-4810-BA86-58F5CF7F854F |
 | Tiramisu | 3F7F4C89-5AF8-428E-932B-167B4BCE02B9 |
@@ -112,7 +92,7 @@ These are excluded from meal suggestions — not dinner mains, or not for the ho
 | Caramelised Onion Pasta with Crispy Tofu Fillets | 2CB90EE3-7387-470A-864E-301137EE0270 |
 | Green Salad with Apples, Cranberries and Pepitas | 5E1C6521-B869-4ABF-9667-DC7AF2432BE3 |
 | Minestrone Soup | 2A867D73-41D6-47A5-BB0D-9C9F354828A1 |
-| Warming Miso Broccoli Soup | 47340D6E-E29B-4F5D-8BF6-7B18F5789AD9 |
-| Thanksgiving Mac 'n Cheese | 8D40D910-C301-4766-8E7C-83E7FFEEAB3E |
+| Miso Broccoli Soup | 47340D6E-E29B-4F5D-8BF6-7B18F5789AD9 |
+| Mac 'n Cheese | 8D40D910-C301-4766-8E7C-83E7FFEEAB3E |
 | Vanilla Chai Inflammacore Smoothie | ADC2F2F5-31E1-4C30-A8A4-1357A0039796 |
 | Potato Soup | 01A24720-2163-7000-9EFE-E89D92844DBF |

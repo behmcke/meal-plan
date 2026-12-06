@@ -27,6 +27,15 @@ CATEGORY_DINNERS = "45F7F971-0D9D-46D3-B73A-42D7A7250D4F"
 CATEGORY_VEGETARIAN = "9E126924-3118-4A57-BE67-6EE652CE5ABD"
 DINNER_MAIN_CATEGORIES = [CATEGORY_DINNERS, CATEGORY_VEGETARIAN]
 
+# Paprika 4 cookbook UIDs for this household's account. The API has no cookbook
+# list endpoint, so names can't be looked up: these were read off recipes'
+# `cookbook_uid`. Renaming a cookbook in the app keeps its UID; deleting and
+# recreating one does not. Recipes in "My Cookbook" have `cookbook_uid: null`.
+COOKBOOK_SETHI_HOUSE_COOKS = "01A24721-3D29-7000-8937-3CDEDCE8071C"  # tried vegetarian dinners
+COOKBOOK_TEST_KITCHEN = "01A24795-906D-7000-A1AC-4D571C0782DF"  # new recipes to try
+COOKBOOK_JUST_DESSERTS = "01A24794-3DCB-7000-8804-FA0F75B48D2C"
+PLANNING_COOKBOOKS = {COOKBOOK_SETHI_HOUSE_COOKS, COOKBOOK_TEST_KITCHEN}
+
 
 def load_credentials() -> tuple[str, str]:
     """Return (email, password) from environment (loaded from .env)."""

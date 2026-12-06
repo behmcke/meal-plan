@@ -9,7 +9,7 @@ import manifest
 SAMPLE = """\
 # Recipe Manifest
 
-Synced from Paprika via the v1 API.
+Claude's index of the Paprika library.
 
 **Untried count: 1** (Vegan Pho)
 _Last synced: 2026-01-01_
@@ -20,20 +20,12 @@ _Last synced: 2026-01-01_
 
 ## Dinner / Mains (planning pool)
 
-| Recipe | Rating | Format | Cuisine | Cook Time | Notes |
+| Recipe | Status | Format | Cuisine | Cook Time | Notes |
 |--------|--------|--------|---------|-----------|-------|
-| Chili | ⭐⭐⭐⭐⭐ | stew | American | |
-| Pav Bhaji | ⭐⭐⭐⭐ | mash | Indian | |
-| **Vegan Pho** | **untried** | soup | Vietnamese | ~1 hr | Broth can be made ahead |
-| Tofu Triangles w/Peanut Noodles | ⭐⭐⭐⭐⭐ | noodles | East Asian | |
-
-## Not for Planning
-
-These are excluded from meal suggestions.
-
-| Recipe | Rating | Reason |
-|--------|--------|--------|
-| Meatballs | ⭐⭐⭐⭐⭐ | Not vegetarian |
+| Chili | tried | stew | American | |
+| Pav Bhaji | tried | mash | Indian | |
+| Vegan Pho | untried | soup | Vietnamese | ~1 hr | Broth can be made ahead |
+| Tofu Triangles w/Peanut Noodles | tried | noodles | East Asian | |
 
 ---
 
@@ -49,8 +41,12 @@ These are excluded from meal suggestions.
 """
 
 
-def data(rating=0, in_trash=False):
-    return {"rating": rating, "in_trash": in_trash}
+def state(in_pool=True, tried=True, row=""):
+    return {"in_pool": in_pool, "tried": tried, "row": row}
+
+
+def pool(content):
+    return content.split("## Dinner / Mains (planning pool)")[1].split("## Paprika UIDs")[0]
 
 
 def test_parse_uid_table():
@@ -60,29 +56,20 @@ def test_parse_uid_table():
     assert uid_map["Tofu Triangles w/Peanut Noodles"] == "555EF3E7-A409-467D-A7CD-EC59A90348A0"
 
 
-def test_rating_update():
-    new, changes = manifest.apply_sync(SAMPLE, {"Pav Bhaji": data(5)})
-    assert "| Pav Bhaji | ⭐⭐⭐⭐⭐ | mash |" in new
-    assert changes == ["Updated rating: Pav Bhaji"]
+def test_moved_to_sethi_house_cooks_becomes_tried():
+    new, changes = manifest.apply_sync(SAMPLE, {"Vegan Pho": state(tried=True)})
+    assert "| Vegan Pho | tried | soup |" in new
+    assert changes == ["Now tried: Vegan Pho"]
 
 
-def test_rated_recipe_marked_untried_when_rating_cleared():
-    new, changes = manifest.apply_sync(SAMPLE, {"Chili": data(0)})
-    assert "| **Chili** | **untried** | stew |" in new
-    assert changes == ["Marked untried: Chili"]
+def test_moved_to_test_kitchen_becomes_untried():
+    new, changes = manifest.apply_sync(SAMPLE, {"Chili": state(tried=False)})
+    assert "| Chili | untried | stew |" in new
+    assert changes == ["Now untried: Chili"]
 
 
-def test_untried_recipe_gets_rating_and_loses_bold():
-    new, changes = manifest.apply_sync(SAMPLE, {"Vegan Pho": data(4)})
-    assert "| Vegan Pho | ⭐⭐⭐⭐ | soup |" in new
-    assert "**Vegan Pho**" not in new.replace(
-        "**Untried count", ""
-    )  # header not rebuilt here; only the row matters
-    assert changes == ["Updated rating: Vegan Pho"]
-
-
-def test_unchanged_rating_reports_no_change():
-    new, changes = manifest.apply_sync(SAMPLE, {"Chili": data(5)})
+def test_unchanged_status_reports_no_change():
+    new, changes = manifest.apply_sync(SAMPLE, {"Chili": state(), "Vegan Pho": state(tried=False)})
     assert new == SAMPLE
     assert changes == []
 
@@ -93,14 +80,22 @@ def test_unfetched_recipes_left_untouched():
     assert changes == []
 
 
-def test_trashed_removes_manifest_row_but_keeps_uid_row():
-    new, changes = manifest.apply_sync(SAMPLE, {"Pav Bhaji": data(4, in_trash=True)})
-    assert "| Pav Bhaji | ⭐⭐⭐⭐ | mash |" not in new
+def test_leaving_planning_cookbooks_removes_pool_row_but_keeps_uid_row():
+    new, changes = manifest.apply_sync(SAMPLE, {"Pav Bhaji": state(in_pool=False)})
+    assert "| Pav Bhaji | tried |" not in new
     assert "| Pav Bhaji | 2150BA77-CA99-4116-84D1-363124920154 |" in new
-    assert changes == ["Removed (trashed): Pav Bhaji"]
+    assert len(changes) == 1 and changes[0].startswith("Removed from planning pool")
 
 
-def test_deleted_removes_manifest_and_uid_rows():
+def test_entering_planning_cookbooks_adds_pool_row():
+    row = "| Meatballs | tried | ? | Italian |  |  |"
+    new, changes = manifest.apply_sync(SAMPLE, {"Meatballs": state(row=row)})
+    assert row in pool(new)
+    assert pool(new).index("Tofu Triangles") < pool(new).index(row)
+    assert changes == ["Added to planning pool: Meatballs"]
+
+
+def test_deleted_removes_pool_and_uid_rows():
     new, changes = manifest.apply_sync(SAMPLE, {}, deleted=["Vegan Pho"])
     assert "Vegan Pho" not in new.replace("**Untried count: 1** (Vegan Pho)", "")
     assert sorted(changes) == [
@@ -109,26 +104,22 @@ def test_deleted_removes_manifest_and_uid_rows():
     ]
 
 
-def test_uid_column_never_treated_as_rating_cell():
-    new, _ = manifest.apply_sync(SAMPLE, {"Chili": data(3)})
-    assert "| Chili | 0F70CA4E-F771-4625-BBFB-F5FE6EF2155C |" in new
-    assert "| Chili | ⭐⭐⭐ | stew |" in new
-
-
 def test_name_with_regex_special_chars():
-    new, changes = manifest.apply_sync(SAMPLE, {"Tofu Triangles w/Peanut Noodles": data(3)})
-    assert "| Tofu Triangles w/Peanut Noodles | ⭐⭐⭐ | noodles |" in new
-    assert changes == ["Updated rating: Tofu Triangles w/Peanut Noodles"]
+    new, changes = manifest.apply_sync(
+        SAMPLE, {"Tofu Triangles w/Peanut Noodles": state(tried=False)}
+    )
+    assert "| Tofu Triangles w/Peanut Noodles | untried | noodles |" in new
+    assert changes == ["Now untried: Tofu Triangles w/Peanut Noodles"]
 
 
 def test_refresh_untried_header_rebuilds_count_and_names():
-    new, _ = manifest.apply_sync(SAMPLE, {"Chili": data(0)})
+    new, _ = manifest.apply_sync(SAMPLE, {"Chili": state(tried=False)})
     new = manifest.refresh_untried_header(new)
     assert "**Untried count: 2** (Chili, Vegan Pho)  " in new
 
 
 def test_refresh_untried_header_empty_pool():
-    new, _ = manifest.apply_sync(SAMPLE, {"Vegan Pho": data(4)})
+    new, _ = manifest.apply_sync(SAMPLE, {"Vegan Pho": state()})
     new = manifest.refresh_untried_header(new)
     assert "**Untried count: 0** ()  " in new
 
@@ -149,20 +140,15 @@ def test_update_last_synced_with_suffix_and_restamp():
 
 
 def test_append_pool_row():
-    row = "| **New Curry** | **untried** | curry | Indian | ~30 min | |"
+    row = "| New Curry | untried | curry | Indian | ~30 min | |"
     new = manifest.append_pool_row(SAMPLE, row)
-    assert new.index("Tofu Triangles") < new.index(row) < new.index("## Not for Planning")
+    assert new.index("Tofu Triangles") < new.index(row) < new.index("## Paprika UIDs")
+    assert f"{row}\n\n---\n" in new
 
 
 def test_append_pool_row_missing_section():
     with pytest.raises(ValueError):
         manifest.append_pool_row("# Empty file\n", "| row |")
-
-
-def test_append_not_for_planning_row():
-    row = "| Brownies | untried | Dessert |"
-    new = manifest.append_not_for_planning_row(SAMPLE, row)
-    assert new.index("Meatballs | ⭐") < new.index(row) < new.index("## Paprika UIDs")
 
 
 def test_append_uid_row():
@@ -181,13 +167,47 @@ def test_replace_uid():
     new = manifest.replace_uid(SAMPLE, "Vegan Pho", "8EC4F57A-24B5-461A-9FC3-6670A3154DA9")
     assert manifest.parse_uid_table(new)["Vegan Pho"] == "8EC4F57A-24B5-461A-9FC3-6670A3154DA9"
     assert "91DD0036-19A9-4797-B368-42D71535589F" not in new
-    # Manifest row untouched
-    assert "| **Vegan Pho** | **untried** | soup |" in new
+    # Pool row untouched
+    assert "| Vegan Pho | untried | soup |" in new
 
 
-def test_untried_names_ignores_not_for_planning():
-    content = SAMPLE.replace(
-        "| Meatballs | ⭐⭐⭐⭐⭐ | Not vegetarian |",
-        "| Meatballs | ⭐⭐⭐⭐⭐ | Not vegetarian |\n| **Fattoush Salad** | **untried** | Side dish |",
+def test_untried_names():
+    assert manifest.untried_names(SAMPLE) == ["Vegan Pho"]
+
+
+def test_rename_recipe_updates_pool_and_uid_rows():
+    new = manifest.rename_recipe(SAMPLE, "Vegan Pho", "Pho")
+    assert "| Pho | untried | soup |" in new
+    assert manifest.parse_uid_table(new)["Pho"] == "91DD0036-19A9-4797-B368-42D71535589F"
+    assert "Vegan Pho" not in manifest.parse_uid_table(new)
+
+
+def test_rename_recipe_only_touches_first_cell():
+    content = SAMPLE.replace("| Pav Bhaji | tried | mash | Indian | |",
+                             "| Pav Bhaji | tried | mash | Indian | | Good with Chili |")
+    new = manifest.rename_recipe(content, "Chili", "Vegetarian Chili")
+    assert "| Vegetarian Chili | tried | stew |" in new
+    assert "Good with Chili |" in new
+
+
+def test_apply_renames_skips_collisions():
+    new, applied, changes = manifest.apply_renames(
+        SAMPLE, {"Vegan Pho": "Chili", "Pav Bhaji": "Pav Bhaji Masala"}
     )
-    assert manifest.untried_names(content) == ["Vegan Pho"]
+    assert applied == {"Pav Bhaji": "Pav Bhaji Masala"}
+    assert "| Vegan Pho | untried |" in new
+    assert "| Pav Bhaji Masala | tried |" in new
+    assert any("Skipped" in c for c in changes)
+
+
+def test_describe_from_categories():
+    assert manifest.describe_from_categories(["Asian", "Soup", "Tofu"]) == (
+        "soup", "Asian", "Protein: tofu")
+    assert manifest.describe_from_categories(["Italian", "No Protein"]) == (
+        "?", "Italian", manifest.NO_PROTEIN_NOTE)
+    assert manifest.describe_from_categories([]) == ("?", "?", "")
+
+
+def test_pool_row():
+    assert manifest.pool_row("Miso Soup", False, ["Asian", "Soup", "Tofu"], "40 min") == (
+        "| Miso Soup | untried | soup | Asian | 40 min | Protein: tofu |")

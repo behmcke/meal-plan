@@ -14,6 +14,7 @@ from fastmcp.server.dependencies import get_access_token
 
 import manifest
 import paprika
+import sync_recipes as recipe_sync
 from kroger_cart import (
     get_kroger_access_token,
     load_env_credentials,
@@ -183,8 +184,8 @@ def create_recipe(
     directions must NOT be manually numbered — Paprika auto-numbers steps, and
     double-numbering crashes the app.
 
-    manifest_row must be a complete Dinner/Mains table row (built by the model during
-    the suggest-recipe flow, including Format/Cuisine/Cook Time/Notes columns).
+    manifest_row must be a complete planning-pool row (built by the model during the
+    suggest-recipe flow): `| Name | untried | format | Cuisine | ~X min | Notes |`.
     format_word is the single-word format from that row (soup, baked, curry, ...) — it
     updates the "Last suggested format" tracker at the top of recipes.md.
 
@@ -257,43 +258,20 @@ def add_to_kroger_cart(items: list[str]) -> dict:
 
 @mcp.tool
 def sync_recipes() -> str:
-    """Return a fresh view of recipes.md with current Paprika ratings (ephemeral — not persisted).
+    """Return a fresh view of recipes.md matched to current Paprika cookbooks and names (ephemeral — not persisted).
 
-    Fetches recipes.md live from GitHub, pulls current ratings/trash status from Paprika,
-    applies the same transformations as sync_recipes.py, and returns the updated content.
-    Nothing is written back — run `uv run sync_recipes.py` on the Mac to persist changes.
+    Fetches recipes.md live from GitHub, applies the same sync as sync_recipes.py
+    (tried/untried from cookbook, renames, trashed/deleted and newly added recipes),
+    and returns the updated content. Nothing is written back — run
+    `uv run sync_recipes.py` on the Mac to persist changes.
     """
     _require_authorized_user()
     content, _ = _github_get_file(RECIPES_PATH)
-    uid_map = manifest.parse_uid_table(content)
     email, password = paprika.load_credentials()
-
-    paprika_data: dict[str, dict] = {}
-    deleted: list[str] = []
-    for name, uid in uid_map.items():
-        try:
-            r = paprika.api_get(f"/recipe/{uid}/", email, password)
-        except requests.HTTPError as e:
-            if e.response is not None and e.response.status_code == 404:
-                deleted.append(name)  # trash emptied in Paprika — prune the rows
-            continue
-        except Exception:
-            continue  # leave row unchanged if fetch fails
-        if not r:
-            # Paprika returns 200 with an empty result for some deleted recipes.
-            deleted.append(name)
-            continue
-        paprika_data[name] = {
-            "rating": r.get("rating", 0),
-            "in_trash": r.get("in_trash", False),
-        }
-
-    new_content, _ = manifest.apply_sync(content, paprika_data, deleted)
-    new_content = manifest.refresh_untried_header(new_content)
-    new_content = manifest.update_last_synced(
+    new_content, _, _ = recipe_sync.sync(content, email, password, log=lambda *_: None)
+    return manifest.update_last_synced(
         new_content, " (ephemeral — run sync_recipes.py on Mac to persist)"
     )
-    return new_content
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ Three layers, each owning one job:
 
 - **Recipe store — Paprika.** All recipes live in [Paprika](https://paprikaapp.com),
   synced through its **unofficial v1 API**: HTTP Basic auth, gzipped-multipart writes
-  (a plain JSON POST silently no-ops), and category-filtered reads. A local
+  (a plain JSON POST silently no-ops), and cookbook-aware syncing. A local
   `data/recipes.md` manifest mirrors Paprika and is the source of truth for planning.
 - **Planning interface — Claude.** Meal selection, variety checks, and grocery-list
   generation run as Claude Code skills over the manifest. A hosted MCP server exposes
@@ -108,12 +108,13 @@ existing recipes.
 Two sync helpers keep things current once recipes are listed:
 
 ```bash
-uv run sync_recipes.py    # refresh ratings + prune trashed recipes already in the manifest
+uv run sync_recipes.py    # mirror cookbooks, names and new/trashed recipes into the manifest
 uv run sync_pantry.py     # (optional) mirror your Paprika pantry into data/pantry.json
 ```
 
-Note that `sync_recipes.py` is a *refresher*, not an importer — it updates recipes the
-manifest already knows about rather than discovering new ones in Paprika.
+The planning pool mirrors the planning cookbooks in `paprika.py`: a recipe's cookbook
+decides whether it's in the pool and whether it's tried. Recipes that join the pool get
+Format, Cuisine and protein filled in from their Paprika categories.
 
 ### 3. Make it yours
 

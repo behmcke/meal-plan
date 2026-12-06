@@ -63,7 +63,7 @@ on untried recipes.
    - `directions` must have **no manual step numbers** — Paprika auto-numbers, and
      double-numbering crashes the app.
    - `manifest_row` is one complete Dinner/Mains table row:
-     `| **Name** | **untried** | format | Cuisine | ~X min | Notes |`
+     `| Name | untried | format | Cuisine | ~X min | Notes |`
    - `format_word` is the single-word format from that row (soup, baked, curry, …); the
      tool uses it to update the "Last suggested format" tracker.
    The tool creates the recipe in Paprika (categorized as a dinner main) and commits
@@ -78,10 +78,14 @@ on untried recipes.
 - Variety: avoid clustering similar cuisines or repeating main ingredients within one
   planning window.
 - Only plan from the Dinner / Mains planning pool — never sides, desserts, condiments,
-  or non-vegetarian rows.
-- Bold **untried** rows haven't been cooked yet; rated rows have. If ratings look
-  stale, `sync_recipes` returns a fresh view (ephemeral — persisting it happens on the
-  Mac).
+  or non-vegetarian rows. Recipes in Paprika's My Cookbook and Just Desserts are
+  ignored unless the user asks for one by name.
+- A Notes cell reading "No protein — pair with a protein side" means the dish needs
+  a protein side added to the plan.
+- `untried` rows are in Paprika's Test Kitchen cookbook; `tried` rows are in Sethi House
+  Cooks. If the list looks stale, `sync_recipes` returns a fresh view (ephemeral —
+  persisting it happens on the Mac).
+- Never suggest moving a recipe to another cookbook or tagging it differently.
 - Never look up or invent UPCs for preferred items — Betsy adds those manually on the
   Mac.
 - When Betsy flags a term or concept she doesn't know, explain it from first

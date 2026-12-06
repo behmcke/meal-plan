@@ -43,7 +43,7 @@ Once Betsy explicitly confirms which recipe she wants:
 
 1. Fetch the recipe's full ingredients and directions from the source URL via WebFetch.
 2. Push it to Paprika via `paprika.create_recipe(...)`. Use `DINNER_MAIN_CATEGORIES` for the `categories` arg so it lands in the Dinners / Vegetarian sections. Pass through `name`, `ingredients`, `directions`, `source`, `source_url`, and whichever of `servings` / `prep_time` / `cook_time` / `total_time` the source provides. Remember: never manually number the `directions` steps — Paprika auto-numbers, and double-numbering crashes the app.
-3. Update `data/recipes.md` — add the recipe as untried in the Dinner / Mains planning pool (include Format, Cuisine, Cook Time, and any relevant Notes) and in the Paprika UIDs table at the bottom (with the UID returned by `create_recipe`). Also update the **Last suggested format** line at the top to match the format just added.
+3. Update `data/recipes.md` — add the recipe to the Dinner / Mains planning pool as `| Name | untried | format | Cuisine | ~X min | Notes |` and in the Paprika UIDs table at the bottom (with the UID returned by `create_recipe`). Also update the **Last suggested format** line at the top to match the format just added.
 
 Do not push to Paprika or update `data/recipes.md` until Betsy confirms her choice.
 
