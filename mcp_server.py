@@ -241,8 +241,7 @@ def add_to_kroger_cart(items: list[str]) -> dict:
     The pantry is synced from Paprika before each run so already-stocked items are
     correctly filtered out even on a fresh Railway deploy.
 
-    Returns {"added": [...], "buy_in_store": [...], "not_found": [...],
-    "skipped_pantry": [...]} — skipped_pantry is what the pantry filter left out,
+    Returns {"added": [...], "not_found": [...], "skipped_pantry": [...]} — skipped_pantry is what the pantry filter left out,
     so the user can catch a stale pantry entry.
     """
     _require_authorized_user()

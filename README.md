@@ -148,8 +148,8 @@ items, match to preferred products, and add everything to a delivery cart.
 
 Your first run of `kroger_cart.py` opens a browser for Kroger OAuth login and asks for 
 your ZIP to pick a store; tokens and location are cached to `~/.kroger_tokens.json` for 
-later runs. Loose produce (PLU items) is flagged "buy in store"; everything else lands 
-in the cart, ready to check out on kroger.com.
+later runs. Everything, loose produce included, lands in the cart, ready to check out 
+on kroger.com.
 
 ### Optional: use it from your phone
 

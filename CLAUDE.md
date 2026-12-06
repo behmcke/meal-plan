@@ -86,7 +86,7 @@ Complete. The workflow: Claude generates a consolidated ingredient list → `kro
 - `data/pantry.json` — local cache of in-stock Paprika pantry items
 - `sync_pantry.py` — refreshes `data/pantry.json` from the Paprika API; run before a grocery trip if the pantry has changed
 
-**Notes:** The laptop (`~/.kroger_tokens.json`) and the Railway server each hold their own Kroger refresh token from separate browser logins — never copy one to the other, since Kroger rotates tokens on use and a shared token means each side invalidates the other. Loose produce with PLU codes is detected and listed as "buy in store." Items in `data/preferred_items.json` with a direct UPC bypass PLU detection and are delivered. Cart reflects on kroger.com and in the Kroger app.
+**Notes:** The laptop (`~/.kroger_tokens.json`) and the Railway server each hold their own Kroger refresh token from separate browser logins — never copy one to the other, since Kroger rotates tokens on use and a shared token means each side invalidates the other. Every item, loose produce included, is added to the cart: a direct UPC in `data/preferred_items.json` is used as-is; otherwise the preferred search term, then the plain item name, is searched for a delivery-eligible product. Cart reflects on kroger.com and in the Kroger app.
 
 ---
 

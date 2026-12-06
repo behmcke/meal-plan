@@ -1,5 +1,5 @@
 {
-  "_note": "Preferred Kroger products. Maps generic ingredient/item names to preferred search terms. Add 'upc' to bypass search and enable exact matching — especially useful for produce items currently blocked by PLU detection.",
+  "_note": "Preferred Kroger products. Maps generic ingredient/item names to preferred search terms. Add 'upc' to bypass search and pin an exact product.",
 
   "brand_preference": {
     "_note": "When no specific brand is listed for an item, prefer in this order: Simple Truth → Private Selection → Kroger brand. Only go outside these brands when a specific third-party brand is explicitly listed (e.g. Graza, Rao's, De Cecco).",
@@ -50,7 +50,7 @@
   },
 
   "produce": {
-    "_note": "Items with a UPC are added directly to cart (bypasses PLU detection). Items with only a search term still route to 'buy in store' — add a UPC to enable delivery.",
+    "_note": "Items with a UPC are added directly to cart. Items with only a search term get the top delivery-eligible search result.",
     "broccoli":          { "upc": "0000000003082" },
     "Honeycrisp apple":  { "upc": "0000000003283" },
     "limes":             { "upc": "0000000004048" },

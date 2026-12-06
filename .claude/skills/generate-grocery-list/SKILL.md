@@ -27,8 +27,6 @@ Combine ingredients across all recipes:
 
 Present the final list grouped by category. Format each item as a simple line — name and quantity — so it's easy to search and add in Kroger.
 
-If you mention which items will be "buy in store" vs. delivered, first read `data/preferred_items.json` — produce with a direct `upc` there is delivered, not buy-in-store (see the Produce note in Step 5). Don't predict buy-in-store behavior without checking that file.
-
 Remind Betsy that Kroger delivery is free at a **$35 minimum** — if the list looks light, flag it so she can consider adding pantry staples or other items to the order.
 
 ## Step 5 — Offer to place the Kroger order
@@ -55,7 +53,7 @@ EOF
 
 **First run:** the script will open a browser for Kroger login, then ask for a zip code to pick a store. Both are saved for future runs.
 
-**Produce:** loose produce items (garlic, onions, peppers, etc.) are detected by PLU code and printed as a "buy in store" list rather than added to the cart — this is intentional for freshness. **Exception:** any produce item with a direct `upc` in `data/preferred_items.json` bypasses PLU detection and is added to the cart for delivery. Check that file before telling Betsy an item will be buy-in-store — most of the common produce (broccoli, red onions, bell pepper, etc.) already has a UPC and will be delivered. Only produce with a `search`-only entry (no `upc`) actually falls back to buy-in-store.
+**Produce:** everything is added to the cart for delivery, loose produce included. A direct `upc` in `data/preferred_items.json` pins the exact product; otherwise the script searches for one.
 
 **If an item isn't found:** the script will report it at the end. Tell Betsy which items need to be added to the cart manually on kroger.com.
 

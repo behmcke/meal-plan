@@ -27,15 +27,10 @@ Project system prompt. Follow both.
    won't hit "limes" and "onion" won't hit "yellow onions".
 6. **Call `add_to_kroger_cart(items)`** with the final flat list of names. The tool
    refreshes the pantry from Paprika first and skips already-stocked items.
-7. **Report the result.** `added` is in the cart; `buy_in_store` is loose produce
-   intentionally left for in-store freshness (produce with a preferred UPC is
-   delivered and won't appear here); `not_found` must be added manually on
-   kroger.com; `skipped_pantry` was filtered out as already stocked — mention these
+7. **Report the result.** `added` is in the cart (loose produce included);
+   `not_found` must be added manually on kroger.com; `skipped_pantry` was filtered out as already stocked — mention these
    so a stale pantry entry gets caught. The cart shows on kroger.com and in the
    Kroger app.
-
-Don't predict which items will be buy-in-store vs. delivered before calling the tool —
-the result tells you.
 
 ## Suggesting and adding a new recipe
 

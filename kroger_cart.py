@@ -381,20 +381,12 @@ def add_to_cart(upc: str, access_token: str) -> None:
     resp.raise_for_status()
 
 
-PLU_PREFIXES = ("0000000083", "0000000094")  # conventional and organic loose produce
-
-
-def is_plu(upc: str) -> bool:
-    return any(upc.startswith(prefix) for prefix in PLU_PREFIXES)
-
-
 def resolve_item(item: str, preferred: dict, location_id: str, access_token: str) -> dict:
     """Decide what should happen with an item without modifying the cart.
 
     Returns {"item", "action", ...} where action is one of:
-      - "add":          upc + desc populated; caller should PUT to cart
-      - "buy_in_store": loose produce (PLU code), no cart action
-      - "not_found":    Kroger returned nothing for the search
+      - "add":       upc + desc populated; caller should PUT to cart
+      - "not_found": Kroger returned nothing deliverable for any search
     """
     pref = preferred.get(item.lower())
 
@@ -402,21 +394,18 @@ def resolve_item(item: str, preferred: dict, location_id: str, access_token: str
     if pref and pref.get("upc"):
         return {"item": item, "action": "add", "upc": pref["upc"], "desc": "(preferred UPC)"}
 
-    # Use preferred search term if available, otherwise fall back to item name.
-    has_preferred_search = bool(pref and pref.get("search"))
-    search_term = pref["search"] if has_preferred_search else item
-    product = search_product(search_term, location_id, access_token, apply_brand_rank=not has_preferred_search)
-
+    # Use the preferred search term if there is one; if it finds nothing,
+    # fall back to the plain item name with brand ranking so something lands in the cart.
+    product = None
+    if pref and pref.get("search"):
+        product = search_product(pref["search"], location_id, access_token, apply_brand_rank=False)
     if not product:
-        return {"item": item, "action": "not_found"}
+        product = search_product(item, location_id, access_token)
 
-    upc = product.get("upc") or product.get("productId")
+    upc = product and (product.get("upc") or product.get("productId"))
     if not upc:
         return {"item": item, "action": "not_found"}
-    desc = product.get("description", "?")
-    if is_plu(upc):
-        return {"item": item, "action": "buy_in_store"}
-    return {"item": item, "action": "add", "upc": upc, "desc": desc}
+    return {"item": item, "action": "add", "upc": upc, "desc": product.get("description", "?")}
 
 
 def process_items(items: list[str], location_id: str, access_token: str) -> dict:
@@ -437,7 +426,7 @@ def process_items(items: list[str], location_id: str, access_token: str) -> dict
 
     items = [i.strip() for i in items if i.strip()]
     if not items:
-        return {"added": [], "buy_in_store": [], "not_found": [], "skipped_pantry": skipped}
+        return {"added": [], "not_found": [], "skipped_pantry": skipped}
 
     # Parallel search phase — I/O-bound, so threads give a real speedup.
     print(f"Searching {len(items)} item(s)...")
@@ -450,7 +439,6 @@ def process_items(items: list[str], location_id: str, access_token: str) -> dict
     # Serial cart-add phase — keeps per-item error recovery + readable output.
     added = []
     not_found = []
-    buy_in_store = []
 
     for r in results:
         item = r["item"]
@@ -463,18 +451,11 @@ def process_items(items: list[str], location_id: str, access_token: str) -> dict
             except requests.HTTPError as e:
                 print(f"failed → {e}")
                 not_found.append(item)
-        elif r["action"] == "buy_in_store":
-            print(f"  {item} → produce, buy in store")
-            buy_in_store.append(item)
         elif r["action"] == "not_found":
             print(f"  {item} → not found")
             not_found.append(item)
 
     print()
-    if buy_in_store:
-        print("Buy fresh in store:")
-        for item in buy_in_store:
-            print(f"  - {item}")
     if not_found:
         print("Not found (add manually):")
         for item in not_found:
@@ -482,7 +463,6 @@ def process_items(items: list[str], location_id: str, access_token: str) -> dict
 
     return {
         "added": added,
-        "buy_in_store": buy_in_store,
         "not_found": not_found,
         "skipped_pantry": skipped,
     }
