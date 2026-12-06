@@ -35,12 +35,13 @@
   "dairy": {
     "milk":              { "search": "Kroger vitamin D whole milk" },
     "yogurt":            { "search": "Stonyfield organic plain yogurt" },
-    "tofu":              { "upc": "0001111091342" },
+    "extra firm tofu":   { "upc": "0001111091342", "note": "default for plain 'tofu'" },
+    "silken tofu":       { "upc": "0001111009716" },
     "goat cheese":       { "search": "Vermont Creamery classic crumbled goat cheese" },
-    "Monterey Jack":     { "search": "Kroger Monterey Jack cheese" },
-    "Parmesan":          { "search": "Kroger Parmesan cheese" },
+    "monterey jack cheese": { "upc": "0001111050202" },
+    "parmesan cheese":   { "upc": "0001111050195" },
     "pepper jack":       { "search": "Kroger pepper jack sliced cheese" },
-    "mild cheddar":      { "search": "Kroger mild cheddar cheese" },
+    "cheddar cheese":    { "upc": "0001111050170" },
     "halloumi":          { "search": "Dodoni Cypriot Halloumi cheese" },
     "Babybel":           { "search": "Babybel Original snack cheese" }
   },
@@ -59,7 +60,9 @@
     "cauliflower":       { "upc": "0000000004079" },
     "eggplant":          { "upc": "0000000004081" },
     "red onions":        { "upc": "0000000004082" },
-    "yellow onions":     { "upc": "0000000004093" },
+    "yellow onions":     { "upc": "0000000004093", "note": "default for plain 'onion'" },
+    "white onion":       { "upc": "0000000004663" },
+    "green onion":       { "upc": "0000000004068" },
     "potato":            { "upc": "0000000004072" },
     "avocado":           { "upc": "0000000004046" },
     "lemon":             { "upc": "0000000004053" },
@@ -67,17 +70,21 @@
     "shallots":          { "upc": "0000000004662" },
     "bell pepper":       { "upc": "0000000004688" },
     "serrano peppers":   { "upc": "0000000004709" },
+    "green chili":       { "upc": "0000000004709", "note": "fresh green chili, as in Indian recipes" },
     "fresh cilantro":    { "upc": "0000000004889" },
     "ginger":            { "upc": "0000000094612" },
     "cucumber":          { "upc": "0000000094062" },
-    "carrots":           { "upc": "0001111091657" },
+    "carrots":           { "upc": "0000000094094" },
     "carrot chips":      { "upc": "0001111091652" },
+    "shredded carrots":  { "upc": "0001111065390" },
+    "fennel":            { "upc": "0000000094515" },
     "fresh dill":        { "upc": "0001111001816" },
     "basil":             { "upc": "0081757802123" },
-    "kale":              { "search": "organic kale" }
+    "kale":              { "upc": "0000000094627" },
+    "zucchini":          { "upc": "0000000004067" }
   },
 
   "greens": {
-    "baby spinach":      { "search": "Simple Truth Organic Baby Spinach" }
+    "spinach":           { "upc": "0001111091128" }
   }
 }
