@@ -18,7 +18,6 @@ import sync_recipes as recipe_sync
 from kroger_cart import (
     get_kroger_access_token,
     load_env_credentials,
-    load_preferred_items,
     process_items,
 )
 from sync_pantry import sync_pantry
@@ -118,21 +117,14 @@ def _github_put_file(path: str, content: str, sha: str, message: str) -> None:
 
 @mcp.tool
 def get_instructions() -> str:
-    """Return the meal-planning workflow procedures plus the current preferred-item keys.
+    """Return the meal-planning workflow procedures.
 
     Call this at the start of every meal-planning conversation, before any other tool —
     the returned procedures govern how the other tools are used.
     """
     _require_authorized_user()
     instructions, _ = _github_get_file(INSTRUCTIONS_PATH)
-    keys = "\n".join(f"- {key}" for key in sorted(load_preferred_items()))
-    return (
-        f"{instructions}\n\n"
-        "## Current preferred-item keys\n\n"
-        "When a grocery ingredient matches one of these, pass the exact key to "
-        "add_to_kroger_cart (exact lowercase match — see the grocery procedure):\n\n"
-        f"{keys}\n"
-    )
+    return instructions
 
 
 @mcp.tool
@@ -147,8 +139,8 @@ def list_recipes() -> str:
 def get_recipe_ingredients(recipe_names: list[str]) -> dict:
     """Return raw per-recipe ingredient lists from Paprika for the given recipe names.
 
-    The model consolidates, deduplicates, and maps names to preferred_items.json keys
-    before calling add_to_kroger_cart — that judgment stays in the model, not here.
+    The model consolidates and deduplicates before calling add_to_kroger_cart, which
+    matches the names to preferred_items.json itself.
     """
     _require_authorized_user()
     content, _ = _github_get_file(RECIPES_PATH)
@@ -237,7 +229,8 @@ def create_recipe(
 def add_to_kroger_cart(items: list[str]) -> dict:
     """Add a consolidated, preferred-key-mapped ingredient list to the Kroger cart.
 
-    items must be the model's already-consolidated list (mirrors kroger_cart.py argv).
+    items must be the model's already-consolidated list of plain ingredient names
+    (mirrors kroger_cart.py argv); each is matched to preferred_items.json by meaning.
     The pantry is synced from Paprika before each run so already-stocked items are
     correctly filtered out even on a fresh Railway deploy.
 

@@ -46,7 +46,7 @@ Three layers, each owning one job:
 |------|---------|
 | `mcp_server.py` | Hosted MCP server (FastMCP + GitHub OAuth) for mobile use |
 | `kroger_cart.py` | Kroger OAuth, catalog search, and cart automation |
-| `pantry_filter.py` | Claude-based ingredient/pantry classification |
+| `pantry_filter.py` | Claude-based matching of ingredients to the pantry and preferred items |
 | `paprika.py` | Shared Paprika v1 API helpers (auth, gzip writes, reads) |
 | `sync_recipes.py` / `sync_pantry.py` | Refresh local manifests from Paprika |
 | `data/recipes.md` | Recipe manifest and planning pool |

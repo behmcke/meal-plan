@@ -33,9 +33,7 @@ Remind Betsy that Kroger delivery is free at a **$35 minimum** — if the list l
 
 Ask if Betsy is ready to add the list to her Kroger cart.
 
-If yes, first read `data/preferred_items.json` and check each ingredient against its keys. For any ingredient that matches a preferred item key (e.g., "limes", "yellow onions", "bell pepper"), use the **exact key name** from that file when passing to `kroger_cart.py` — the lookup is an exact lowercase match and will miss preferred UPCs if the name differs even slightly (e.g., "lime" won't hit "limes", "onion" won't hit "yellow onions").
-
-Then run `kroger_cart.py` from the project directory with the item names as arguments:
+If yes, run `kroger_cart.py` from the project directory with the item names as arguments:
 
 ```bash
 uv run kroger_cart.py "whole milk" "garlic" "extra firm tofu" ...

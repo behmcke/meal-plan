@@ -21,13 +21,12 @@ Project system prompt. Follow both.
 4. **Present the list** grouped by category, each item a simple name + quantity line.
    Remind the user that Kroger delivery is free at a **$35 minimum** — if the list
    looks light, flag it so they can add pantry staples.
-5. **On confirmation, map names to preferred keys.** Check every ingredient against
-   the "Current preferred-item keys" list appended below these instructions. For any
-   match, pass the **exact key** — the lookup is an exact lowercase match, so "lime"
-   won't hit "limes" and "onion" won't hit "yellow onions".
-6. **Call `add_to_kroger_cart(items)`** with the final flat list of names. The tool
-   refreshes the pantry from Paprika first and skips already-stocked items.
-7. **Report the result.** `added` is in the cart (loose produce included);
+5. **On confirmation, call `add_to_kroger_cart(items)`** with the final flat list of
+   plain ingredient names (no quantities). The tool refreshes the pantry from Paprika
+   first and skips already-stocked items, then matches each name to its preferred
+   product by meaning, so "lime juice" finds "limes" and "silken tofu" stays distinct
+   from extra firm.
+6. **Report the result.** `added` is in the cart (loose produce included);
    `not_found` must be added manually on kroger.com; `skipped_pantry` was filtered out as already stocked — mention these
    so a stale pantry entry gets caught. The cart shows on kroger.com and in the
    Kroger app.

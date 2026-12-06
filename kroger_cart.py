@@ -33,7 +33,7 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
-from pantry_filter import filter_pantry_items
+from pantry_filter import filter_pantry_items, match_preferred_items
 
 # ---------------------------------------------------------------------------
 # Config
@@ -381,15 +381,15 @@ def add_to_cart(upc: str, access_token: str) -> None:
     resp.raise_for_status()
 
 
-def resolve_item(item: str, preferred: dict, location_id: str, access_token: str) -> dict:
+def resolve_item(item: str, pref: dict | None, location_id: str, access_token: str) -> dict:
     """Decide what should happen with an item without modifying the cart.
 
     Returns {"item", "action", ...} where action is one of:
       - "add":       upc + desc populated; caller should PUT to cart
       - "not_found": Kroger returned nothing deliverable for any search
-    """
-    pref = preferred.get(item.lower())
 
+    pref is the item's preferred_items.json entry, or None if it has none.
+    """
     # Preferred UPC: skip search entirely.
     if pref and pref.get("upc"):
         return {"item": item, "action": "add", "upc": pref["upc"], "desc": "(preferred UPC)"}
@@ -428,11 +428,16 @@ def process_items(items: list[str], location_id: str, access_token: str) -> dict
     if not items:
         return {"added": [], "not_found": [], "skipped_pantry": skipped}
 
+    matches = match_preferred_items(items, preferred)
+    for item, key in matches.items():
+        if item.lower() != key:
+            print(f"  {item} → preferred \"{key}\"")
+
     # Parallel search phase — I/O-bound, so threads give a real speedup.
     print(f"Searching {len(items)} item(s)...")
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(
-            lambda i: resolve_item(i, preferred, location_id, access_token),
+            lambda i: resolve_item(i, preferred.get(matches.get(i, "")), location_id, access_token),
             items,
         ))
 

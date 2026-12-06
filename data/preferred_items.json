@@ -1,5 +1,5 @@
 {
-  "_note": "Preferred Kroger products. Maps generic ingredient/item names to preferred search terms. Add 'upc' to bypass search and pin an exact product.",
+  "_note": "Preferred Kroger products. Maps generic ingredient/item names to preferred search terms. Ingredients are matched to these keys by meaning (pantry_filter.match_preferred_items), so keys can be plain names. Add 'upc' to bypass search and pin an exact product. An optional 'note' guides the match, e.g. which key is the default for a plain 'tofu'.",
 
   "brand_preference": {
     "_note": "When no specific brand is listed for an item, prefer in this order: Simple Truth → Private Selection → Kroger brand. Only go outside these brands when a specific third-party brand is explicitly listed (e.g. Graza, Rao's, De Cecco).",

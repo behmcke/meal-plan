@@ -82,7 +82,7 @@ Complete. The workflow: Claude generates a consolidated ingredient list → `kro
 **Key files:**
 - `kroger_cart.py` — main script; searches Kroger catalog and adds items to cart
 - `data/preferred_items.json` — maps ingredient names to preferred Kroger search terms or direct UPCs; brand preference is Simple Truth → Private Selection → Kroger
-- `pantry_filter.py` — calls Claude (Haiku) to semantically classify ingredients against the pantry before each run; skips items already stocked
+- `pantry_filter.py` — calls Claude (Haiku) to semantically match ingredients before each run: skips items already in the pantry, and maps the rest to `data/preferred_items.json` keys (so "lime juice" finds "limes"). An entry's optional `note` (e.g. "default for plain 'tofu'") guides that match
 - `data/pantry.json` — local cache of in-stock Paprika pantry items
 - `sync_pantry.py` — refreshes `data/pantry.json` from the Paprika API; run before a grocery trip if the pantry has changed
 
