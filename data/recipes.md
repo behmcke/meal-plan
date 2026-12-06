@@ -2,10 +2,10 @@
 
 Claude's index of the Paprika library, kept current by `sync_recipes.py`. The planning pool mirrors the Sethi House Cooks (tried) and Test Kitchen (untried) cookbooks; the UID table at the bottom covers every recipe, including My Cookbook and Just Desserts.
 
-**Untried count: 6** (Chickpea Spinach Curry (Chana Palak Masala), Vegan Pho, Mushroom Risotto, Caramelised Onion Pasta with Crispy Tofu Fillets, Fattoush Salad, Potato Soup)  
+**Untried count: 7** (Chickpea Spinach Curry (Chana Palak Masala), Vegan Pho, Mushroom Risotto, Caramelised Onion Pasta with Crispy Tofu Fillets, Fattoush Salad, Potato Soup, Royal Icing Cookies)  
 _Last synced: 2026-12-05_
 
-**Last suggested format: pasta** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
+**Last suggested format: dessert** _(used by `/suggest-recipe` to avoid back-to-back format repeats — update this whenever a new recipe is added via the skill)_
 
 ---
 
@@ -40,6 +40,7 @@ _Last synced: 2026-12-05_
 | Fattoush Salad | untried | salad | Middle Eastern | 20 min | No protein — pair with a protein side |
 | Spiced Roasted Eggplant | tried | pasta | Italian |  | No protein — pair with a protein side |
 | Potato Soup | untried | soup | American | 30 min | Contains bacon + chicken broth |
+| Royal Icing Cookies | untried | dessert | American | ~3 hr | Dessert, not a dinner main — remove from planning pool |
 
 ---
 
@@ -96,3 +97,4 @@ _Last synced: 2026-12-05_
 | Mac 'n Cheese | 8D40D910-C301-4766-8E7C-83E7FFEEAB3E |
 | Vanilla Chai Inflammacore Smoothie | ADC2F2F5-31E1-4C30-A8A4-1357A0039796 |
 | Potato Soup | 01A24720-2163-7000-9EFE-E89D92844DBF |
+| Royal Icing Cookies | AC4BCCF3-68A4-4A23-B828-A6190E71DE4D |
