@@ -20,7 +20,7 @@ HTTP Basic Auth with credentials from the project `.env` file (`PAPRIKA_EMAIL`, 
 All live in `paprika.py` in the project root:
 
 - `api_get(path, email, password)` — read any endpoint
-- `create_recipe(name=..., ingredients=..., directions=..., categories=..., ...)` — creates a new recipe and returns its UID
+- `create_recipe(name=..., ingredients=..., directions=..., ...)` — creates a new recipe in the Test Kitchen cookbook and returns its UID
 - `trash_recipe(uid)` — soft-deletes by re-pushing with `in_trash=True`
 - `api_post_recipe(recipe_dict, email, password)` — low-level push (used by the two above)
 
@@ -31,7 +31,7 @@ Each recipe belongs to one cookbook via its `cookbook_uid`. The UIDs are constan
 | Cookbook | Constant | Holds |
 |---|---|---|
 | Sethi House Cooks | `COOKBOOK_SETHI_HOUSE_COOKS` | All tried vegetarian dinner recipes |
-| Test Kitchen | `COOKBOOK_TEST_KITCHEN` | New recipes to try. Betsy moves keepers to Sethi House Cooks by hand |
+| Test Kitchen | `COOKBOOK_TEST_KITCHEN` | New recipes to try. `create_recipe` files here; Betsy moves keepers to Sethi House Cooks by hand |
 | Just Desserts | `COOKBOOK_JUST_DESSERTS` | Desserts |
 | My Cookbook | `cookbook_uid: null` | Everything else: salads, snacks, breakfast, non-veg |
 
@@ -44,6 +44,7 @@ The API has no endpoint that lists cookbooks, so their names can't be read: the 
 - **Writes require the gzipped multipart format.** A plain JSON POST returns `200 {"result": true}` but silently does nothing — only gzipped JSON inside a multipart `data` field actually persists. Use `api_post_recipe` or `create_recipe`; don't hand-roll the request.
 - **There is no working DELETE.** HTTP `DELETE` returns 405. Use `trash_recipe(uid)` to soft-delete; emptying the trash must be done manually in the Paprika app.
 - **Use v1 only** — the v2 API returns "Unrecognized client".
+- **Send the full Paprika 4 recipe shape.** `create_recipe` fills `cookbook_uid`, `metadata_version`, `prep_minutes` / `cook_minutes` / `total_minutes` and `servings_min` / `servings_max` (parsed from the text fields), plus `photo_url` and `nutrition`, matching what the app writes.
 - This API is unofficial and undocumented; it may change without notice.
 
 ## When to use

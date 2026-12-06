@@ -66,7 +66,7 @@ on untried recipes.
      `| Name | untried | format | Cuisine | ~X min | Notes |`
    - `format_word` is the single-word format from that row (soup, baked, curry, …); the
      tool uses it to update the "Last suggested format" tracker.
-   The tool creates the recipe in Paprika (categorized as a dinner main) and commits
+   The tool creates the recipe in Paprika's Test Kitchen cookbook and commits
    the manifest and UID rows to `recipes.md` on GitHub.
 6. **Confirm** the recipe is live, then ask whether to plan a meal with it soon or
    save it for later.

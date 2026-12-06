@@ -179,7 +179,7 @@ def create_recipe(
     manifest_row: str,
     format_word: str,
 ) -> str:
-    """Add a recipe to Paprika and append its manifest row to recipes.md on GitHub.
+    """Add a recipe to Paprika's Test Kitchen cookbook and append its manifest row to recipes.md on GitHub.
 
     directions must NOT be manually numbered — Paprika auto-numbers steps, and
     double-numbering crashes the app.
@@ -202,7 +202,6 @@ def create_recipe(
         prep_time=prep_time,
         cook_time=cook_time,
         total_time=total_time,
-        categories=paprika.DINNER_MAIN_CATEGORIES,
     )
     # Append manifest row to recipes.md, retry once on 409 (sha moved).
     try:

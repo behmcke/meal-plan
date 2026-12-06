@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import time
 import uuid
 from datetime import datetime, timezone
@@ -22,11 +23,6 @@ ENV_PATH = Path(__file__).parent / ".env"
 
 load_dotenv(ENV_PATH)
 
-# Category UIDs for this household's Paprika account — look up via api_get('/categories/', ...)
-CATEGORY_DINNERS = "45F7F971-0D9D-46D3-B73A-42D7A7250D4F"
-CATEGORY_VEGETARIAN = "9E126924-3118-4A57-BE67-6EE652CE5ABD"
-DINNER_MAIN_CATEGORIES = [CATEGORY_DINNERS, CATEGORY_VEGETARIAN]
-
 # Paprika 4 cookbook UIDs for this household's account. The API has no cookbook
 # list endpoint, so names can't be looked up: these were read off recipes'
 # `cookbook_uid`. Renaming a cookbook in the app keeps its UID; deleting and
@@ -35,6 +31,9 @@ COOKBOOK_SETHI_HOUSE_COOKS = "01A24721-3D29-7000-8937-3CDEDCE8071C"  # tried veg
 COOKBOOK_TEST_KITCHEN = "01A24795-906D-7000-A1AC-4D571C0782DF"  # new recipes to try
 COOKBOOK_JUST_DESSERTS = "01A24794-3DCB-7000-8804-FA0F75B48D2C"
 PLANNING_COOKBOOKS = {COOKBOOK_SETHI_HOUSE_COOKS, COOKBOOK_TEST_KITCHEN}
+
+# Paprika 4 recipe schema version, as written by the app.
+METADATA_VERSION = 2
 
 
 def load_credentials() -> tuple[str, str]:
@@ -109,6 +108,30 @@ def api_post_recipe(recipe: dict, email: str, password: str) -> None:
         raise RuntimeError(f"Paprika rejected recipe push: {result}")
 
 
+def parse_minutes(text: str) -> int | None:
+    """Parse a Paprika time string ("15 min", "1 hr 10 min", "1h30m") into minutes."""
+    if not text:
+        return None
+    t = text.lower()
+    hours = re.search(r"(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours)(?![a-z])", t)
+    mins = re.search(r"(\d+)\s*(?:m|min|mins|minute|minutes)(?![a-z])", t)
+    if not hours and not mins:
+        bare = re.fullmatch(r"\s*(\d+)\s*", t)
+        return int(bare.group(1)) if bare else None
+    total = (float(hours.group(1)) * 60 if hours else 0) + (int(mins.group(1)) if mins else 0)
+    return round(total)
+
+
+def parse_servings(text: str) -> tuple[int | None, int | None]:
+    """Parse a servings string ("4", "4-6", "Serves 2") into (min, max)."""
+    m = re.search(r"(\d+)(?:\s*(?:-|–|to)\s*(\d+))?", text or "")
+    if not m:
+        return None, None
+    low = int(m.group(1))
+    high = int(m.group(2)) if m.group(2) else low
+    return min(low, high), max(low, high)
+
+
 def create_recipe(
     *,
     name: str,
@@ -124,12 +147,15 @@ def create_recipe(
     description: str = "",
     notes: str = "",
     nutritional_info: str = "",
-    categories: list[str] | None = None,
+    cookbook_uid: str = COOKBOOK_TEST_KITCHEN,
     email: str | None = None,
     password: str | None = None,
 ) -> str:
     """
     Create a new recipe in Paprika. Returns the new recipe's UID.
+
+    New recipes go into the Test Kitchen cookbook; Betsy moves them to Sethi
+    House Cooks by hand once they're cooked and liked.
 
     Credentials default to the project .env if not provided.
     """
@@ -137,6 +163,7 @@ def create_recipe(
         email, password = load_credentials()
 
     uid = str(uuid.uuid4()).upper()
+    servings_min, servings_max = parse_servings(servings)
     recipe = {
         "uid": uid,
         "name": name,
@@ -150,14 +177,23 @@ def create_recipe(
         "prep_time": prep_time,
         "cook_time": cook_time,
         "total_time": total_time,
+        "prep_minutes": parse_minutes(prep_time),
+        "cook_minutes": parse_minutes(cook_time),
+        "total_minutes": parse_minutes(total_time),
+        "servings_min": servings_min,
+        "servings_max": servings_max,
         "source": source,
         "source_url": source_url,
         "image_url": None,
         "photo": None,
         "photo_hash": None,
         "photo_large": None,
+        "photo_url": None,
+        "nutrition": None,
         "scale": None,
-        "categories": list(categories) if categories else [],
+        "categories": [],
+        "cookbook_uid": cookbook_uid,
+        "metadata_version": METADATA_VERSION,
         "rating": 0,
         "in_trash": False,
         "is_pinned": False,
